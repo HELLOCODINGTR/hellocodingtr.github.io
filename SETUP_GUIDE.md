@@ -39,13 +39,13 @@ Follow these steps once to make the search web app live and continuously updatab
 
 ## Step 5: Publish to GitHub Pages
 
-1. Create a GitHub repository under `Gangadhar-Ramana` (for example `m3pm-2026-directory`).
+1. Repository: `m3pm2026/m3pm2026.github.io` (inside the `m3pm2026` organization).
 2. Verify `git status` shows `master_sheet/` is ignored and never staged.
 3. Commit and push `docs/`, `scripts/`, `apps_script/`, `.gitignore`, `README.md`, and `SETUP_GUIDE.md`.
 4. In GitHub repository **Settings -> Pages**:
    - **Source:** Deploy from a branch
    - **Branch:** `main` | **Folder:** `/docs`
-5. GitHub Pages gives you one permanent link (`https://gangadhar-ramana.github.io/m3pm-2026-directory/`).
+5. GitHub Pages gives you one permanent link (`https://m3pm2026.github.io/`).
 
 ## Step 6: Pin to Mobile Home Screen
 
