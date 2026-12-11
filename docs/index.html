@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2942">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>M3PM 2026 | Search Directory & Schedule</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="landing-mode">
+  <div class="app-shell">
+    <header class="search-header" id="searchHeader">
+      <div class="brand-row" id="brandRow">
+        <div class="brand-badge">M3PM 2026</div>
+        <h1 class="brand-title">Conference Directory & Schedule</h1>
+        <p class="brand-sub">IIT Kharagpur | 17 to 20 December 2026</p>
+      </div>
+
+      <div class="ops-banner hidden" id="opsBanner">
+        <span>Volunteer Ops Mode Unlocked (Live Contacts Visible)</span>
+        <button type="button" class="link-btn" id="lockOpsBtn">Lock</button>
+      </div>
+
+      <div class="search-bar-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Search person, role, session, CONF-2026 ID, day, hall, or task..."
+          aria-label="Search conference directory and schedule"
+        >
+        <button type="button" id="clearBtn" class="icon-btn hidden" aria-label="Clear search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="quick-pills" id="quickPills">
+        <button type="button" class="pill" data-action="day" data-value="day1">Day 1 (Dec 17)</button>
+        <button type="button" class="pill" data-action="day" data-value="day2">Day 2 (Dec 18)</button>
+        <button type="button" class="pill" data-action="day" data-value="day3">Day 3 (Dec 19)</button>
+        <button type="button" class="pill" data-action="day" data-value="day4">Day 4 (Dec 20)</button>
+        <button type="button" class="pill" data-action="tab" data-value="groups">Volunteers</button>
+        <button type="button" class="pill" data-action="category" data-value="Speaker">Speakers</button>
+        <button type="button" class="pill" data-action="category" data-value="Committees">Committees</button>
+        <button type="button" class="pill" data-action="tab" data-value="venues">Venues & Info</button>
+      </div>
+
+      <div class="filter-bar hidden" id="filterBar">
+        <div class="filter-tabs" id="filterTabs">
+          <button type="button" class="tab-btn active" data-tab="all">All</button>
+          <button type="button" class="tab-btn" data-tab="schedule">Schedule</button>
+          <button type="button" class="tab-btn" data-tab="people">People</button>
+          <button type="button" class="tab-btn" data-tab="groups">Volunteer Groups</button>
+          <button type="button" class="tab-btn" data-tab="venues">Venues</button>
+        </div>
+        <div class="result-meta" id="resultMeta"></div>
+      </div>
+    </header>
+
+    <main class="results-container hidden" id="resultsContainer" aria-live="polite"></main>
+
+    <footer class="app-footer" id="appFooter">
+      <div class="footer-helpline">
+        <span>Official Helpline:</span>
+        <a href="tel:03222282918">03222-282918</a>
+        <span>|</span>
+        <a href="mailto:orgsecymech@mech.iitkgp.ac.in">orgsecymech@mech.iitkgp.ac.in</a>
+        <span>|</span>
+        <a href="https://mmmpm2026.in" target="_blank" rel="noopener">mmmpm2026.in</a>
+      </div>
+      <div class="footer-controls">
+        <span class="sync-status" id="syncStatus">Loading...</span>
+        <button type="button" class="tool-btn" id="refreshBtn" title="Sync latest data">Sync</button>
+        <button type="button" class="tool-btn ops-btn" id="opsBtn" title="Unlock volunteer phone numbers">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span id="opsBtnText">Ops PIN</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Detail Drawer / Modal -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow" id="detailEyebrow"></div>
+          <h2 class="modal-title" id="detailTitle"></h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="Close details">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Volunteer Ops PIN Modal -->
+  <div class="modal-backdrop hidden" id="opsModal" role="dialog" aria-modal="true" aria-labelledby="opsModalTitle">
+    <div class="modal-card modal-compact">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow">Volunteer Operations Access</div>
+          <h2 class="modal-title" id="opsModalTitle">Unlock Live Contacts</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeOpsBtn" aria-label="Close Ops PIN dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text" id="opsModalDesc">
+          Public mode excludes personal phone numbers and emails. Enter the team Ops PIN to fetch live phone, WhatsApp, and roll IDs from the Master Google Sheet.
+        </p>
+        <form id="opsForm" class="ops-form">
+          <label class="field-label" for="opsPinInput">Ops PIN</label>
+          <input id="opsPinInput" type="password" inputmode="text" autocomplete="off" placeholder="Enter Volunteer Ops PIN" required>
+
+          <details class="advanced-box">
+            <summary>Backend Endpoint (Optional Override)</summary>
+            <label class="field-label" for="appsUrlInput">Google Apps Script Web App URL</label>
+            <input id="appsUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+          </details>
+
+          <div class="form-error hidden" id="opsError"></div>
+          <div class="modal-actions">
+            <button type="submit" class="primary-btn" id="opsSubmitBtn">Unlock Ops Mode</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

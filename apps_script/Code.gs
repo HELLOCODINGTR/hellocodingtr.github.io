@@ -1,0 +1,446 @@
+/**
+ * M3PM 2026 Conference Directory & Operations Backend (Google Apps Script)
+ *
+ * SETUP:
+ * 1. Open Master Google Sheet -> Extensions -> Apps Script -> paste this file.
+ * 2. Run setOpsPin() once (after changing 'CHANGE_ME_PIN') OR add Script Property
+ *    VOLUNTEER_OPS_PIN in Project Settings -> Script Properties.
+ * 3. Deploy -> New deployment -> Web app:
+ *      Execute as: Me
+ *      Who has access: Anyone
+ * 4. Copy the Web app URL into docs/config.js (appsScriptUrl).
+ */
+
+function setOpsPin() {
+  PropertiesService.getScriptProperties().setProperty("VOLUNTEER_OPS_PIN", "CHANGE_ME_PIN");
+}
+
+function doGet(e) {
+  var payload = buildDirectoryPayload_(false);
+  return jsonResponse_(payload);
+}
+
+function doPost(e) {
+  var body = {};
+  try {
+    if (e && e.postData && e.postData.contents) {
+      body = JSON.parse(e.postData.contents);
+    }
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: "INVALID_REQUEST_BODY" });
+  }
+
+  if (body.mode !== "ops") {
+    return jsonResponse_(buildDirectoryPayload_(false));
+  }
+
+  var expectedPin = PropertiesService.getScriptProperties().getProperty("VOLUNTEER_OPS_PIN");
+  if (!expectedPin || expectedPin === "CHANGE_ME_PIN") {
+    return jsonResponse_({
+      ok: false,
+      error: "OPS_PIN_NOT_CONFIGURED",
+      message: "Set VOLUNTEER_OPS_PIN in Apps Script Project Settings before unlocking Ops Mode."
+    });
+  }
+
+  var providedPin = String(body.pin || "").trim();
+  if (!providedPin || providedPin !== String(expectedPin).trim()) {
+    return jsonResponse_({
+      ok: false,
+      error: "INVALID_PIN",
+      message: "Incorrect Volunteer Ops PIN."
+    });
+  }
+
+  var payload = buildDirectoryPayload_(true);
+  payload.ok = true;
+  return jsonResponse_(payload);
+}
+
+function jsonResponse_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function buildDirectoryPayload_(includeOps) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var config = readConfigMap_(ss.getSheetByName("Config"));
+  var people = readObjects_(ss.getSheetByName("People"));
+  var schedule = readObjects_(ss.getSheetByName("Schedule"));
+  var groups = readObjects_(ss.getSheetByName("Volunteer_Groups"));
+  var venues = readObjects_(ss.getSheetByName("Venues_Info"));
+
+  // Live-merge Volunteer_Live_Mirror (populated by =IMPORTRANGE) if active
+  var mirrorRows = readMirrorRows_(ss.getSheetByName("Volunteer_Live_Mirror"));
+  if (mirrorRows.length > 0) {
+    var merged = mergeLiveVolunteers_(people, groups, mirrorRows);
+    people = merged.people;
+    groups = merged.groups;
+  }
+
+  var cleanPeople = people.map(function (p) {
+    var item = {
+      person_id: str_(p.person_id),
+      name: str_(p.name),
+      primary_category: str_(p.primary_category),
+      all_categories: splitPipe_(p.all_categories),
+      roles: splitPipe_(p.roles),
+      groups: splitPipe_(p.groups),
+      department_or_affiliation: str_(p.department_or_affiliation),
+      institute: str_(p.institute),
+      public_notes: str_(p.public_notes)
+    };
+    if (includeOps) {
+      item.phone = cleanPhone_(p.phone);
+      item.whatsapp = str_(p.whatsapp) || (item.phone.length === 10 ? "91" + item.phone : item.phone);
+      item.email = cleanEmail_(p.email);
+      item.roll_id = str_(p.roll_id);
+      item.ops_notes = str_(p.ops_notes);
+    }
+    return item;
+  });
+
+  var cleanSchedule = schedule.map(function (s) {
+    var item = {
+      slot_id: str_(s.slot_id),
+      day_key: str_(s.day_key),
+      day_label: str_(s.day_label),
+      date: str_(s.date),
+      start_time: str_(s.start_time),
+      end_time: str_(s.end_time),
+      format: str_(s.format),
+      session_title: str_(s.session_title),
+      tracks_summary: str_(s.tracks_summary),
+      paper_ids: splitComma_(s.paper_ids),
+      venue_code: str_(s.venue_code),
+      venue_full: str_(s.venue_full),
+      linked_speakers: splitPipe_(s.linked_speakers),
+      linked_volunteer_groups: splitPipe_(s.linked_volunteer_groups),
+      public_notes: str_(s.public_notes)
+    };
+    if (includeOps) {
+      item.ops_notes = str_(s.ops_notes);
+    }
+    return item;
+  });
+
+  var cleanGroups = groups.map(function (g) {
+    var item = {
+      group_id: str_(g.group_id),
+      group_name: str_(g.group_name),
+      zone_or_venue: str_(g.zone_or_venue),
+      main_volunteers: splitPipe_(g.main_volunteers),
+      co_volunteers: splitPipe_(g.co_volunteers),
+      filled_count: Number(g.filled_count || 0),
+      reporting_time: str_(g.reporting_time),
+      responsibilities: str_(g.responsibilities)
+    };
+    if (includeOps) {
+      item.open_slots = Number(g.open_slots || 0);
+      item.ops_notes = str_(g.ops_notes);
+    }
+    return item;
+  });
+
+  var cleanVenues = venues.map(function (v) {
+    return {
+      item_id: str_(v.item_id),
+      category: str_(v.category),
+      title: str_(v.title),
+      location_or_code: str_(v.location_or_code),
+      details: str_(v.details),
+      official_contact: str_(v.official_contact),
+      linked_volunteer_groups: splitPipe_(v.linked_volunteer_groups)
+    };
+  });
+
+  return {
+    ok: true,
+    mode: includeOps ? "ops" : "public",
+    generated_at: new Date().toISOString(),
+    conference: {
+      name: config.conference_name || "M3PM 2026",
+      full_title: "Platinum Jubilee International Conference on Multiphysics, Multifunctional and Multiscale Phenomena in Mechanics",
+      dates: config.dates || "17-20 December 2026",
+      venue: config.venue || "IIT Kharagpur, West Bengal - 721302",
+      official_phone: config.official_phone || "03222-282918",
+      official_email: config.official_email || "orgsecymech@mech.iitkgp.ac.in",
+      website: config.website || "https://mmmpm2026.in"
+    },
+    people: cleanPeople,
+    schedule: cleanSchedule,
+    volunteer_groups: cleanGroups,
+    venues_info: cleanVenues
+  };
+}
+
+function readConfigMap_(sheet) {
+  var out = {};
+  if (!sheet) return out;
+  var vals = sheet.getDataRange().getValues();
+  for (var i = 1; i < vals.length; i++) {
+    var k = str_(vals[i][0]);
+    if (k) out[k] = str_(vals[i][1]);
+  }
+  return out;
+}
+
+function readObjects_(sheet) {
+  if (!sheet) return [];
+  var vals = sheet.getDataRange().getValues();
+  if (vals.length < 2) return [];
+  var headers = vals[0].map(function (h) { return str_(h); });
+  var rows = [];
+  for (var r = 1; r < vals.length; r++) {
+    var row = vals[r];
+    var empty = true;
+    var obj = {};
+    for (var c = 0; c < headers.length; c++) {
+      if (!headers[c]) continue;
+      obj[headers[c]] = row[c];
+      if (str_(row[c]) !== "") empty = false;
+    }
+    if (!empty) rows.push(obj);
+  }
+  return rows;
+}
+
+function readMirrorRows_(sheet) {
+  if (!sheet) return [];
+  var vals = sheet.getDataRange().getValues();
+  var headerIdx = -1;
+  for (var i = 0; i < vals.length; i++) {
+    if (str_(vals[i][0]).toLowerCase().indexOf("task / committee") === 0) {
+      headerIdx = i;
+      break;
+    }
+  }
+  if (headerIdx === -1) return [];
+  return vals.slice(headerIdx + 1);
+}
+
+function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
+  var peopleByKey = {};
+  var orderedKeys = [];
+  var i;
+
+  for (i = 0; i < basePeople.length; i++) {
+    var p = basePeople[i];
+    var key = canonicalName_(p.name);
+    if (!key) continue;
+    peopleByKey[key] = {
+      person_id: str_(p.person_id),
+      name: str_(p.name),
+      primary_category: str_(p.primary_category),
+      all_categories: splitPipe_(p.all_categories),
+      roles: splitPipe_(p.roles),
+      groups: splitPipe_(p.groups),
+      department_or_affiliation: str_(p.department_or_affiliation),
+      institute: str_(p.institute),
+      phone: cleanPhone_(p.phone),
+      whatsapp: str_(p.whatsapp),
+      email: cleanEmail_(p.email),
+      roll_id: str_(p.roll_id),
+      public_notes: str_(p.public_notes),
+      ops_notes: str_(p.ops_notes)
+    };
+    orderedKeys.push(key);
+  }
+
+  var groupMetaByName = {};
+  for (i = 0; i < baseGroups.length; i++) {
+    groupMetaByName[str_(baseGroups[i].group_name)] = baseGroups[i];
+  }
+
+  var liveGroups = {};
+  var liveGroupOrder = [];
+  var leadershipTasks = {
+    "Volunteer Head": true,
+    "Volunteer Co-Head 1": true,
+    "Volunteer Co-Head 2": true,
+    "Volunteer Tech Support": true,
+    "Head of Technical Sessions": true
+  };
+
+  for (i = 0; i < mirrorRows.length; i++) {
+    var r = mirrorRows[i];
+    var task = str_(r[0]);
+    if (!task) continue;
+    var role = str_(r[1]) || task;
+    var nameCell = str_(r[2]);
+    var rollId = str_(r[3]);
+    var dept = normalizeDept_(str_(r[4]));
+    var phone = cleanPhone_(r[5]);
+    var email = cleanEmail_(r[6]);
+
+    if (!liveGroups[task]) {
+      var existingMeta = groupMetaByName[task] || {};
+      liveGroups[task] = {
+        group_id: str_(existingMeta.group_id) || ("VG-" + task.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)),
+        group_name: task,
+        zone_or_venue: str_(existingMeta.zone_or_venue) || "Conference Venue",
+        main_volunteers: [],
+        co_volunteers: [],
+        filled_count: 0,
+        open_slots: 0,
+        reporting_time: str_(existingMeta.reporting_time) || "08:30 AM (Daily Briefing)",
+        responsibilities: str_(existingMeta.responsibilities) || ("Volunteer operations for " + task + "."),
+        ops_notes: ""
+      };
+      liveGroupOrder.push(task);
+    }
+
+    var grp = liveGroups[task];
+    if (!nameCell) {
+      grp.open_slots += 1;
+      continue;
+    }
+
+    var names = nameCell.split("+").map(str_).filter(Boolean);
+    var cat = leadershipTasks[task] ? "Volunteer Leadership" : "Volunteer";
+
+    for (var j = 0; j < names.length; j++) {
+      var nm = names[j];
+      var k = canonicalName_(nm);
+      if (!peopleByKey[k]) {
+        orderedKeys.push(k);
+        peopleByKey[k] = {
+          person_id: "P" + String(orderedKeys.length).padStart(3, "0"),
+          name: nm,
+          primary_category: cat,
+          all_categories: [cat],
+          roles: [],
+          groups: [],
+          department_or_affiliation: dept,
+          institute: "IIT Kharagpur",
+          phone: names.length === 1 ? phone : "",
+          whatsapp: "",
+          email: names.length === 1 ? email : "",
+          roll_id: names.length === 1 ? rollId : "",
+          public_notes: "",
+          ops_notes: ""
+        };
+      }
+      var rec = peopleByKey[k];
+      if (rec.all_categories.indexOf(cat) === -1) rec.all_categories.push(cat);
+      var fullRole = role !== task ? (task + " (" + role + ")") : task;
+      if (rec.roles.indexOf(fullRole) === -1) rec.roles.push(fullRole);
+      if (rec.groups.indexOf(task) === -1) rec.groups.push(task);
+      if (dept && !rec.department_or_affiliation) rec.department_or_affiliation = dept;
+      if (names.length === 1) {
+        if (phone && !rec.phone) rec.phone = phone;
+        if (email && !rec.email) rec.email = email;
+        if (rollId && !rec.roll_id) rec.roll_id = rollId;
+      }
+      if (rec.phone && !rec.whatsapp) {
+        rec.whatsapp = rec.phone.length === 10 ? ("91" + rec.phone) : rec.phone;
+      }
+
+      grp.filled_count += 1;
+      if (role.toLowerCase().indexOf("co-volunteer") !== -1) {
+        if (grp.co_volunteers.indexOf(rec.name) === -1) grp.co_volunteers.push(rec.name);
+      } else {
+        if (grp.main_volunteers.indexOf(rec.name) === -1) grp.main_volunteers.push(rec.name);
+      }
+    }
+  }
+
+  var mergedPeople = orderedKeys.map(function (k) {
+    var rec = peopleByKey[k];
+    return {
+      person_id: rec.person_id,
+      name: rec.name,
+      primary_category: rec.primary_category || rec.all_categories[0] || "Volunteer",
+      all_categories: rec.all_categories.join(" | "),
+      roles: rec.roles.join(" | "),
+      groups: rec.groups.join(" | "),
+      department_or_affiliation: rec.department_or_affiliation,
+      institute: rec.institute,
+      phone: rec.phone,
+      whatsapp: rec.whatsapp,
+      email: rec.email,
+      roll_id: rec.roll_id,
+      public_notes: rec.public_notes,
+      ops_notes: rec.ops_notes
+    };
+  });
+
+  var mergedGroups = liveGroupOrder.map(function (gn) {
+    var g = liveGroups[gn];
+    if (g.open_slots > 0) {
+      g.ops_notes = g.open_slots + " open co-volunteer/main slot(s) pending assignment.";
+    }
+    return {
+      group_id: g.group_id,
+      group_name: g.group_name,
+      zone_or_venue: g.zone_or_venue,
+      main_volunteers: g.main_volunteers.join(" | "),
+      co_volunteers: g.co_volunteers.join(" | "),
+      filled_count: g.filled_count,
+      open_slots: g.open_slots,
+      reporting_time: g.reporting_time,
+      responsibilities: g.responsibilities,
+      ops_notes: g.ops_notes
+    };
+  });
+
+  return { people: mergedPeople, groups: mergedGroups };
+}
+
+function str_(v) {
+  if (v === null || v === undefined) return "";
+  return String(v).replace(/\s+/g, " ").trim();
+}
+
+function splitPipe_(v) {
+  if (Array.isArray(v)) return v;
+  return str_(v).split("|").map(str_).filter(Boolean);
+}
+
+function splitComma_(v) {
+  if (Array.isArray(v)) return v;
+  return str_(v).split(",").map(str_).filter(Boolean);
+}
+
+function canonicalName_(name) {
+  return str_(name)
+    .toLowerCase()
+    .replace(/^(prof\.?|dr\.?|shri\.?|mr\.?|ms\.?|mrs\.?)\s+/, "")
+    .replace(/\./g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeDept_(raw) {
+  var map = {
+    "me": "Mechanical Engineering",
+    "mechanical engg.": "Mechanical Engineering",
+    "mechanical engg": "Mechanical Engineering",
+    "mechanical engineering": "Mechanical Engineering",
+    "mechnaical enegineering": "Mechanical Engineering",
+    "ae": "Aerospace Engineering",
+    "aerospace engineering": "Aerospace Engineering",
+    "ch": "Chemical Engineering",
+    "chemical engineering": "Chemical Engineering",
+    "ccds": "Centre for Computational and Data Sciences (CCDS)",
+    "cryogenic engg centre": "Cryogenic Engineering Centre"
+  };
+  var key = str_(raw).toLowerCase();
+  return map[key] || str_(raw);
+}
+
+function cleanPhone_(raw) {
+  var digits = str_(raw).replace(/\D/g, "");
+  if (digits.length === 12 && digits.indexOf("91") === 0) digits = digits.slice(2);
+  if (digits.length === 11 && digits.indexOf("0") === 0) digits = digits.slice(1);
+  return digits;
+}
+
+function cleanEmail_(raw) {
+  var e = str_(raw);
+  if (e.toLowerCase().slice(-9) === "@gmai.com") {
+    e = e.slice(0, -9) + "@gmail.com";
+  }
+  return e;
+}

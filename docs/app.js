@@ -1,0 +1,877 @@
+(function () {
+  "use strict";
+
+  const CACHE_PUBLIC_KEY = "m3pm_2026_public_cache_v1";
+  const CACHE_OPS_KEY = "m3pm_2026_ops_session_v1";
+  const CUSTOM_URL_KEY = "m3pm_2026_apps_url_override";
+
+  const state = {
+    data: null,
+    mode: "public",
+    query: "",
+    activeTab: "all",
+    activeFilter: null, // { type: "day" | "category", value: string }
+    syncLabel: "Snapshot"
+  };
+
+  const els = {
+    searchInput: document.getElementById("searchInput"),
+    clearBtn: document.getElementById("clearBtn"),
+    quickPills: document.getElementById("quickPills"),
+    filterBar: document.getElementById("filterBar"),
+    filterTabs: document.getElementById("filterTabs"),
+    resultMeta: document.getElementById("resultMeta"),
+    resultsContainer: document.getElementById("resultsContainer"),
+    syncStatus: document.getElementById("syncStatus"),
+    refreshBtn: document.getElementById("refreshBtn"),
+    opsBtn: document.getElementById("opsBtn"),
+    opsBtnText: document.getElementById("opsBtnText"),
+    opsBanner: document.getElementById("opsBanner"),
+    lockOpsBtn: document.getElementById("lockOpsBtn"),
+    detailModal: document.getElementById("detailModal"),
+    detailEyebrow: document.getElementById("detailEyebrow"),
+    detailTitle: document.getElementById("detailTitle"),
+    detailBody: document.getElementById("detailBody"),
+    closeDetailBtn: document.getElementById("closeDetailBtn"),
+    opsModal: document.getElementById("opsModal"),
+    opsForm: document.getElementById("opsForm"),
+    opsPinInput: document.getElementById("opsPinInput"),
+    appsUrlInput: document.getElementById("appsUrlInput"),
+    opsError: document.getElementById("opsError"),
+    opsSubmitBtn: document.getElementById("opsSubmitBtn"),
+    closeOpsBtn: document.getElementById("closeOpsBtn")
+  };
+
+  function getAppsScriptUrl() {
+    const override = localStorage.getItem(CUSTOM_URL_KEY) || "";
+    const configured = (window.M3PM_CONFIG && window.M3PM_CONFIG.appsScriptUrl) || "";
+    return (override || configured).trim();
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function norm(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function levenshteinMax1(a, b) {
+    if (a === b) return true;
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0;
+    let j = 0;
+    let diffs = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) {
+        i++;
+        j++;
+      } else {
+        diffs++;
+        if (diffs > 1) return false;
+        if (a.length > b.length) i++;
+        else if (b.length > a.length) j++;
+        else {
+          i++;
+          j++;
+        }
+      }
+    }
+    if (i < a.length || j < b.length) diffs++;
+    return diffs <= 1;
+  }
+
+  function scoreQueryMatch(haystackText, queryStr) {
+    const q = norm(queryStr);
+    if (!q) return 0;
+    const h = norm(haystackText);
+    if (!h) return 0;
+    if (h.includes(q)) return 100;
+
+    const tokens = q.split(" ").filter(Boolean);
+    if (!tokens.length) return 0;
+    const hWords = h.split(/[\s,;|()\[\]\/]+/).filter(Boolean);
+
+    let total = 0;
+    for (const tok of tokens) {
+      if (h.includes(tok)) {
+        total += 25;
+      } else if (tok.length >= 4 && !/\d/.test(tok) && hWords.some((w) => levenshteinMax1(tok, w))) {
+        total += 12;
+      } else {
+        return 0;
+      }
+    }
+    return total;
+  }
+
+  function venueAliases(venueCode, venueFull) {
+    const combined = `${venueCode} ${venueFull}`.toLowerCase();
+    const extra = [];
+    if (/\bg\b/.test(combined) || combined.includes("gargi")) extra.push("gargi g auditorium");
+    if (/\bm\b/.test(combined) || combined.includes("maitreyi")) extra.push("maitreyi m auditorium");
+    if (combined.includes("v3")) extra.push("v3 hall");
+    if (combined.includes("v4")) extra.push("v4 hall");
+    if (combined.includes("kalidas")) extra.push("kalidas auditorium main hall");
+    if (combined.includes("foyer")) extra.push("foyer poster");
+    return extra.join(" ");
+  }
+
+  function personSearchBlob(p) {
+    return [
+      p.name,
+      p.primary_category,
+      ...(p.all_categories || []),
+      ...(p.roles || []),
+      ...(p.groups || []),
+      p.department_or_affiliation,
+      p.institute,
+      p.public_notes,
+      p.phone || "",
+      p.email || "",
+      p.roll_id || ""
+    ].join(" ");
+  }
+
+  function scheduleSearchBlob(s) {
+    return [
+      s.day_label,
+      s.date,
+      s.start_time,
+      s.end_time,
+      s.format,
+      s.session_title,
+      s.tracks_summary,
+      ...(s.paper_ids || []),
+      s.venue_code,
+      s.venue_full,
+      venueAliases(s.venue_code, s.venue_full),
+      ...(s.linked_speakers || []),
+      ...(s.linked_volunteer_groups || []),
+      s.public_notes
+    ].join(" ");
+  }
+
+  function groupSearchBlob(g) {
+    return [
+      g.group_name,
+      g.zone_or_venue,
+      ...(g.main_volunteers || []),
+      ...(g.co_volunteers || []),
+      g.reporting_time,
+      g.responsibilities
+    ].join(" ");
+  }
+
+  function venueSearchBlob(v) {
+    return [
+      v.category,
+      v.title,
+      v.location_or_code,
+      v.details,
+      v.official_contact,
+      ...(v.linked_volunteer_groups || [])
+    ].join(" ");
+  }
+
+  function categoryBadgeClass(cat) {
+    const c = (cat || "").toLowerCase();
+    if (c.includes("chief") || c.includes("convener") || c.includes("secretary") || c.includes("treasurer")) {
+      return "cat-chief";
+    }
+    if (c.includes("speaker")) return "cat-speaker";
+    if (c.includes("volunteer")) return "cat-vol";
+    return "";
+  }
+
+  function setModeUI(mode) {
+    state.mode = mode;
+    if (mode === "ops") {
+      els.opsBanner.classList.remove("hidden");
+      els.opsBtn.classList.add("ops-unlocked");
+      els.opsBtnText.textContent = "Ops Unlocked";
+    } else {
+      els.opsBanner.classList.add("hidden");
+      els.opsBtn.classList.remove("ops-unlocked");
+      els.opsBtnText.textContent = "Ops PIN";
+    }
+  }
+
+  function updateSyncStatus() {
+    const ts = state.data && state.data.generated_at ? state.data.generated_at.slice(0, 16).replace("T", " ") : "";
+    const count = state.data ? `${state.data.people.length} people | ${state.data.schedule.length} sessions` : "";
+    els.syncStatus.textContent = `${state.syncLabel} (${count})${ts ? " | " + ts : ""}`;
+  }
+
+  async function loadInitialData() {
+    // Restore ops session if active in current browser tab session
+    const opsSession = sessionStorage.getItem(CACHE_OPS_KEY);
+    if (opsSession) {
+      try {
+        const parsed = JSON.parse(opsSession);
+        if (parsed && parsed.mode === "ops" && Array.isArray(parsed.people)) {
+          state.data = parsed;
+          state.syncLabel = "Live Ops";
+          setModeUI("ops");
+          updateSyncStatus();
+          return;
+        }
+      } catch (_) {}
+    }
+
+    // Load cached public data immediately for instant response
+    const cachedPublic = localStorage.getItem(CACHE_PUBLIC_KEY);
+    if (cachedPublic) {
+      try {
+        const parsed = JSON.parse(cachedPublic);
+        if (parsed && Array.isArray(parsed.people)) {
+          state.data = parsed;
+          state.syncLabel = "Cached";
+          setModeUI("public");
+          updateSyncStatus();
+        }
+      } catch (_) {}
+    }
+
+    await syncPublicData();
+  }
+
+  async function syncPublicData() {
+    const appsUrl = getAppsScriptUrl();
+    const snapshotUrl = (window.M3PM_CONFIG && window.M3PM_CONFIG.snapshotUrl) || "./data/public_snapshot.json";
+    try {
+      const target = appsUrl || snapshotUrl;
+      const res = await fetch(target, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (json && Array.isArray(json.people)) {
+        // Never overwrite active Ops mode during background public sync
+        if (state.mode !== "ops") {
+          state.data = json;
+          state.syncLabel = appsUrl ? "Live Sheet" : "Snapshot";
+          localStorage.setItem(CACHE_PUBLIC_KEY, JSON.stringify(json));
+          setModeUI("public");
+          updateSyncStatus();
+          render();
+        }
+      }
+    } catch (err) {
+      if (!state.data) {
+        els.syncStatus.textContent = "Offline (no cached snapshot)";
+      } else {
+        state.syncLabel = "Offline Cache";
+        updateSyncStatus();
+      }
+    }
+  }
+
+  function isActiveView() {
+    return Boolean(state.query.trim() || state.activeFilter || state.activeTab !== "all");
+  }
+
+  function updateLayoutState() {
+    const active = isActiveView();
+    document.body.classList.toggle("landing-mode", !active);
+    els.resultsContainer.classList.toggle("hidden", !active);
+    els.filterBar.classList.toggle("hidden", !active);
+    els.clearBtn.classList.toggle("hidden", !state.query && !state.activeFilter && state.activeTab === "all");
+
+    // Highlight active quick pill
+    els.quickPills.querySelectorAll(".pill").forEach((btn) => {
+      const act = btn.dataset.action;
+      const val = btn.dataset.value;
+      const isMatch =
+        (state.activeFilter && state.activeFilter.type === act && state.activeFilter.value === val) ||
+        (!state.activeFilter && act === "tab" && state.activeTab === val);
+      btn.classList.toggle("active", Boolean(isMatch));
+    });
+
+    els.filterTabs.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+    });
+  }
+
+  function getFilteredResults() {
+    if (!state.data) {
+      return { people: [], schedule: [], groups: [], venues: [] };
+    }
+    const q = state.query.trim();
+    const f = state.activeFilter;
+
+    let people = state.data.people || [];
+    let schedule = state.data.schedule || [];
+    let groups = state.data.volunteer_groups || [];
+    let venues = state.data.venues_info || [];
+
+    if (f) {
+      if (f.type === "day") {
+        schedule = schedule.filter((s) => s.day_key === f.value);
+        people = [];
+        groups = [];
+        venues = [];
+      } else if (f.type === "category") {
+        if (f.value === "Committees") {
+          const commCats = new Set(["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer", "Technical Committee", "Chief Guest"]);
+          people = people.filter((p) => (p.all_categories || []).some((c) => commCats.has(c)));
+        } else {
+          people = people.filter((p) => (p.all_categories || []).includes(f.value));
+        }
+        schedule = [];
+        groups = [];
+        venues = [];
+      }
+    }
+
+    if (q) {
+      people = people
+        .map((p) => ({ item: p, score: scoreQueryMatch(personSearchBlob(p), q) }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.item);
+
+      schedule = schedule
+        .map((s) => ({ item: s, score: scoreQueryMatch(scheduleSearchBlob(s), q) }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.item);
+
+      groups = groups
+        .map((g) => ({ item: g, score: scoreQueryMatch(groupSearchBlob(g), q) }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.item);
+
+      venues = venues
+        .map((v) => ({ item: v, score: scoreQueryMatch(venueSearchBlob(v), q) }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.item);
+    }
+
+    return { people, schedule, groups, venues };
+  }
+
+  function renderScheduleCard(s) {
+    const papers = (s.paper_ids || []).slice(0, 6);
+    const extraCount = Math.max(0, (s.paper_ids || []).length - 6);
+    return `
+      <article class="card" data-kind="schedule" data-id="${esc(s.slot_id)}">
+        <div class="card-top">
+          <div>
+            <h3 class="card-title">${esc(s.session_title)}</h3>
+            <p class="card-sub">${esc(s.day_label)} (${esc(s.date)}) | ${esc(s.venue_full)}</p>
+          </div>
+          <span class="badge cat-time">${esc(s.start_time)}${s.end_time ? " - " + esc(s.end_time) : ""}</span>
+        </div>
+        <div class="badge-row">
+          <span class="badge">${esc(s.format)}</span>
+          ${(s.linked_speakers || []).map((sp) => `<span class="badge cat-speaker">${esc(sp)}</span>`).join("")}
+          ${(s.linked_volunteer_groups || []).slice(0, 3).map((vg) => `<span class="badge cat-vol">${esc(vg)}</span>`).join("")}
+        </div>
+        ${s.tracks_summary && s.tracks_summary !== s.session_title ? `<p class="card-snippet">${esc(s.tracks_summary.slice(0, 220))}${s.tracks_summary.length > 220 ? "..." : ""}</p>` : ""}
+        ${papers.length ? `
+          <div class="paper-chips">
+            ${papers.map((pid) => `<span class="paper-chip">${esc(pid)}</span>`).join("")}
+            ${extraCount > 0 ? `<span class="paper-chip">+${extraCount} more</span>` : ""}
+          </div>
+        ` : ""}
+      </article>
+    `;
+  }
+
+  function renderPersonCard(p) {
+    const showContact = state.mode === "ops" && (p.phone || p.email);
+    return `
+      <article class="card" data-kind="person" data-id="${esc(p.person_id)}">
+        <div class="card-top">
+          <div>
+            <h3 class="card-title">${esc(p.name)}</h3>
+            <p class="card-sub">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", "))}</p>
+          </div>
+          <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
+        </div>
+        <div class="badge-row">
+          ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
+        </div>
+        ${showContact ? `
+          <div class="action-row" onclick="event.stopPropagation()">
+            ${p.phone ? `<a class="contact-btn primary" href="tel:+91${esc(p.phone)}">Call ${esc(p.phone)}</a>` : ""}
+            ${p.whatsapp ? `<a class="contact-btn whatsapp" href="https://wa.me/${esc(p.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+            ${p.email ? `<a class="contact-btn" href="mailto:${esc(p.email)}">Email</a>` : ""}
+          </div>
+        ` : ""}
+      </article>
+    `;
+  }
+
+  function renderGroupCard(g) {
+    const openBadge = state.mode === "ops" && g.open_slots > 0
+      ? `<span class="badge cat-open">${g.open_slots} Open Slot(s)</span>`
+      : "";
+    return `
+      <article class="card" data-kind="group" data-id="${esc(g.group_id)}">
+        <div class="card-top">
+          <div>
+            <h3 class="card-title">${esc(g.group_name)}</h3>
+            <p class="card-sub">${esc(g.zone_or_venue)} | ${esc(g.reporting_time)}</p>
+          </div>
+          <span class="badge cat-vol">${g.filled_count} Assigned</span>
+        </div>
+        <div class="badge-row">
+          ${(g.main_volunteers || []).map((m) => `<span class="badge">Lead: ${esc(m)}</span>`).join("")}
+          ${(g.co_volunteers || []).map((c) => `<span class="badge">Co: ${esc(c)}</span>`).join("")}
+          ${openBadge}
+        </div>
+        <p class="card-snippet">${esc(g.responsibilities)}</p>
+      </article>
+    `;
+  }
+
+  function renderVenueCard(v) {
+    return `
+      <article class="card" data-kind="venue" data-id="${esc(v.item_id)}">
+        <div class="card-top">
+          <div>
+            <h3 class="card-title">${esc(v.title)}</h3>
+            <p class="card-sub">${esc(v.location_or_code)}</p>
+          </div>
+          <span class="badge">${esc(v.category)}</span>
+        </div>
+        <p class="card-snippet">${esc(v.details)}</p>
+        ${v.official_contact ? `<p class="card-sub"><strong>Contact:</strong> ${esc(v.official_contact)}</p>` : ""}
+      </article>
+    `;
+  }
+
+  function render() {
+    updateLayoutState();
+    if (!isActiveView()) {
+      els.resultsContainer.innerHTML = "";
+      return;
+    }
+
+    const res = getFilteredResults();
+    const tab = state.activeTab;
+
+    const showSchedule = (tab === "all" || tab === "schedule") && res.schedule.length > 0;
+    const showPeople = (tab === "all" || tab === "people") && res.people.length > 0;
+    const showGroups = (tab === "all" || tab === "groups") && res.groups.length > 0;
+    const showVenues = (tab === "all" || tab === "venues") && res.venues.length > 0;
+
+    const totalShown =
+      (showSchedule ? res.schedule.length : 0) +
+      (showPeople ? res.people.length : 0) +
+      (showGroups ? res.groups.length : 0) +
+      (showVenues ? res.venues.length : 0);
+
+    els.resultMeta.textContent = `${totalShown} result(s)`;
+
+    if (totalShown === 0) {
+      els.resultsContainer.innerHTML = `
+        <div class="empty-state">
+          No matches found. Try searching a speaker name, volunteer name, <code>CONF-2026</code> paper ID, hall (<code>Gargi</code>, <code>Maitreyi</code>, <code>Kalidas</code>), or clear filters.
+        </div>
+      `;
+      return;
+    }
+
+    let html = "";
+    if (showSchedule) {
+      html += `<div class="section-heading">Schedule (${res.schedule.length})</div><div class="cards-grid">${res.schedule.map(renderScheduleCard).join("")}</div>`;
+    }
+    if (showPeople) {
+      html += `<div class="section-heading">People (${res.people.length})</div><div class="cards-grid">${res.people.map(renderPersonCard).join("")}</div>`;
+    }
+    if (showGroups) {
+      html += `<div class="section-heading">Volunteer Groups (${res.groups.length})</div><div class="cards-grid">${res.groups.map(renderGroupCard).join("")}</div>`;
+    }
+    if (showVenues) {
+      html += `<div class="section-heading">Venues, Hotels & Helpline (${res.venues.length})</div><div class="cards-grid">${res.venues.map(renderVenueCard).join("")}</div>`;
+    }
+
+    els.resultsContainer.innerHTML = html;
+  }
+
+  function findPeopleByGroup(groupName) {
+    return (state.data.people || []).filter((p) => (p.groups || []).includes(groupName));
+  }
+
+  function findPersonByName(name) {
+    const target = norm(name).replace(/^(prof\.?|dr\.?|shri\.?)\s+/, "");
+    return (state.data.people || []).find((p) => {
+      const pn = norm(p.name).replace(/^(prof\.?|dr\.?|shri\.?)\s+/, "");
+      return pn === target || pn.includes(target) || target.includes(pn);
+    });
+  }
+
+  function openPersonDetail(personId) {
+    const p = (state.data.people || []).find((x) => x.person_id === personId);
+    if (!p) return;
+
+    const linkedSlots = (state.data.schedule || []).filter((s) => {
+      const spMatch = (s.linked_speakers || []).some((sp) => norm(sp).includes(norm(p.name).replace(/^(prof\.?|dr\.?|shri\.?)\s+/, "")));
+      const grpMatch = (s.linked_volunteer_groups || []).some((g) => (p.groups || []).includes(g));
+      return spMatch || grpMatch;
+    });
+
+    els.detailEyebrow.textContent = (p.all_categories || [p.primary_category]).join(" | ");
+    els.detailTitle.textContent = p.name;
+
+    const showOps = state.mode === "ops";
+    els.detailBody.innerHTML = `
+      <div class="detail-block">
+        <h4>Affiliation & Roles</h4>
+        <p>${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", ") || "M3PM 2026 Team")}</p>
+        <div class="badge-row">
+          ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
+        </div>
+      </div>
+
+      ${showOps ? `
+        <div class="detail-block">
+          <h4>Volunteer Ops Contact Details</h4>
+          ${p.roll_id ? `<p><strong>ID / Roll No:</strong> ${esc(p.roll_id)}</p>` : ""}
+          ${p.phone ? `<p><strong>Phone:</strong> ${esc(p.phone)}</p>` : `<p class="muted-text">Phone number not filled in sheet yet.</p>`}
+          ${p.email ? `<p><strong>Email:</strong> ${esc(p.email)}</p>` : ""}
+          ${p.ops_notes ? `<p class="muted-text"><strong>Ops Note:</strong> ${esc(p.ops_notes)}</p>` : ""}
+          <div class="action-row">
+            ${p.phone ? `<a class="contact-btn primary" href="tel:+91${esc(p.phone)}">Call Now</a>` : ""}
+            ${p.whatsapp ? `<a class="contact-btn whatsapp" href="https://wa.me/${esc(p.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+            ${p.email ? `<a class="contact-btn" href="mailto:${esc(p.email)}">Send Email</a>` : ""}
+            ${p.phone ? `<button type="button" class="contact-btn" data-copy="${esc(p.phone)}">Copy Number</button>` : ""}
+          </div>
+        </div>
+      ` : `
+        <div class="detail-block">
+          <h4>Contact Policy</h4>
+          <p class="muted-text">Personal phone numbers and emails are hidden in Public Mode. For general inquiries contact the official helpline (<a href="tel:03222282918">03222-282918</a>), or unlock <strong>Ops PIN</strong> for volunteer coordination.</p>
+        </div>
+      `}
+
+      ${linkedSlots.length ? `
+        <div class="detail-block">
+          <h4>Linked Sessions & Schedule (${linkedSlots.length})</h4>
+          ${linkedSlots.map((s) => `
+            <div class="mini-link-card" data-open-kind="schedule" data-open-id="${esc(s.slot_id)}">
+              <strong>${esc(s.day_label)} | ${esc(s.start_time)}${s.end_time ? " - " + esc(s.end_time) : ""}</strong>
+              <div>${esc(s.session_title)}</div>
+              <div class="muted-text">${esc(s.venue_full)}</div>
+            </div>
+          `).join("")}
+        </div>
+      ` : ""}
+    `;
+    els.detailModal.classList.remove("hidden");
+  }
+
+  function openScheduleDetail(slotId) {
+    const s = (state.data.schedule || []).find((x) => x.slot_id === slotId);
+    if (!s) return;
+
+    const assignedVolunteers = [];
+    const seenIds = new Set();
+    (s.linked_volunteer_groups || []).forEach((gName) => {
+      findPeopleByGroup(gName).forEach((p) => {
+        if (!seenIds.has(p.person_id)) {
+          seenIds.add(p.person_id);
+          assignedVolunteers.push(p);
+        }
+      });
+    });
+
+    els.detailEyebrow.textContent = `${s.day_label} (${s.date}) | ${s.start_time}${s.end_time ? " - " + s.end_time : ""}`;
+    els.detailTitle.textContent = s.session_title;
+
+    els.detailBody.innerHTML = `
+      <div class="detail-block">
+        <h4>Venue & Format</h4>
+        <p><strong>${esc(s.venue_full)}</strong> | Format: ${esc(s.format)}</p>
+      </div>
+
+      <div class="detail-block">
+        <h4>Tracks & Schedule Details</h4>
+        <p style="white-space: pre-line;">${esc(s.tracks_summary)}</p>
+      </div>
+
+      ${(s.paper_ids || []).length ? `
+        <div class="detail-block">
+          <h4>Paper IDs (${s.paper_ids.length})</h4>
+          <div class="paper-chips">
+            ${s.paper_ids.map((pid) => `<span class="paper-chip">${esc(pid)}</span>`).join("")}
+          </div>
+        </div>
+      ` : ""}
+
+      ${(s.linked_speakers || []).length ? `
+        <div class="detail-block">
+          <h4>Linked Speakers / Dignitaries</h4>
+          ${s.linked_speakers.map((spName) => {
+            const sp = findPersonByName(spName);
+            return sp
+              ? `<div class="mini-link-card" data-open-kind="person" data-open-id="${esc(sp.person_id)}"><strong>${esc(sp.name)}</strong><div class="muted-text">${esc(sp.department_or_affiliation)}</div></div>`
+              : `<div class="mini-link-card"><strong>${esc(spName)}</strong></div>`;
+          }).join("")}
+        </div>
+      ` : ""}
+
+      <div class="detail-block">
+        <h4>Assigned Volunteers & Leads (${assignedVolunteers.length})</h4>
+        ${assignedVolunteers.length ? assignedVolunteers.map((v) => `
+          <div class="mini-link-card" data-open-kind="person" data-open-id="${esc(v.person_id)}">
+            <strong>${esc(v.name)}</strong> <span class="badge cat-vol">${esc(v.primary_category)}</span>
+            <div class="muted-text">${esc((v.roles || []).join(" | "))}</div>
+            ${state.mode === "ops" && v.phone ? `
+              <div class="action-row" onclick="event.stopPropagation()">
+                <a class="contact-btn primary" href="tel:+91${esc(v.phone)}">Call ${esc(v.phone)}</a>
+                <a class="contact-btn whatsapp" href="https://wa.me/${esc(v.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            ` : ""}
+          </div>
+        `).join("") : `<p class="muted-text">No volunteer group mapped yet.</p>`}
+      </div>
+
+      ${state.mode === "ops" && s.ops_notes ? `
+        <div class="detail-block">
+          <h4>Volunteer Ops Note</h4>
+          <p class="muted-text">${esc(s.ops_notes)}</p>
+        </div>
+      ` : ""}
+    `;
+    els.detailModal.classList.remove("hidden");
+  }
+
+  function openGroupDetail(groupId) {
+    const g = (state.data.volunteer_groups || []).find((x) => x.group_id === groupId);
+    if (!g) return;
+    const members = findPeopleByGroup(g.group_name);
+
+    els.detailEyebrow.textContent = `${g.zone_or_venue} | ${g.reporting_time}`;
+    els.detailTitle.textContent = g.group_name;
+
+    els.detailBody.innerHTML = `
+      <div class="detail-block">
+        <h4>Responsibilities</h4>
+        <p>${esc(g.responsibilities)}</p>
+        ${state.mode === "ops" && g.open_slots > 0 ? `<span class="badge cat-open">${g.open_slots} Open Slot(s) Pending Assignment</span>` : ""}
+      </div>
+      <div class="detail-block">
+        <h4>Team Members (${members.length})</h4>
+        ${members.map((m) => `
+          <div class="mini-link-card" data-open-kind="person" data-open-id="${esc(m.person_id)}">
+            <strong>${esc(m.name)}</strong>
+            <div class="muted-text">${esc((m.roles || []).join(" | "))} | ${esc(m.department_or_affiliation)}</div>
+            ${state.mode === "ops" && m.phone ? `
+              <div class="action-row" onclick="event.stopPropagation()">
+                <a class="contact-btn primary" href="tel:+91${esc(m.phone)}">Call ${esc(m.phone)}</a>
+                <a class="contact-btn whatsapp" href="https://wa.me/${esc(m.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            ` : ""}
+          </div>
+        `).join("")}
+      </div>
+    `;
+    els.detailModal.classList.remove("hidden");
+  }
+
+  function openVenueDetail(itemId) {
+    const v = (state.data.venues_info || []).find((x) => x.item_id === itemId);
+    if (!v) return;
+    els.detailEyebrow.textContent = v.category;
+    els.detailTitle.textContent = v.title;
+    els.detailBody.innerHTML = `
+      <div class="detail-block">
+        <h4>Location / Code</h4>
+        <p>${esc(v.location_or_code)}</p>
+      </div>
+      <div class="detail-block">
+        <h4>Details</h4>
+        <p>${esc(v.details)}</p>
+      </div>
+      <div class="detail-block">
+        <h4>Official Contact</h4>
+        <p>${esc(v.official_contact)}</p>
+      </div>
+      ${(v.linked_volunteer_groups || []).length ? `
+        <div class="detail-block">
+          <h4>Supporting Volunteer Teams</h4>
+          <div class="badge-row">
+            ${v.linked_volunteer_groups.map((gn) => `<span class="badge cat-vol">${esc(gn)}</span>`).join("")}
+          </div>
+        </div>
+      ` : ""}
+    `;
+    els.detailModal.classList.remove("hidden");
+  }
+
+  function bindEvents() {
+    els.searchInput.addEventListener("input", () => {
+      state.query = els.searchInput.value;
+      if (state.query.trim()) {
+        state.activeFilter = null;
+      }
+      render();
+    });
+
+    els.clearBtn.addEventListener("click", () => {
+      state.query = "";
+      state.activeFilter = null;
+      state.activeTab = "all";
+      els.searchInput.value = "";
+      els.searchInput.focus();
+      render();
+    });
+
+    els.quickPills.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      const act = btn.dataset.action;
+      const val = btn.dataset.value;
+      state.query = "";
+      els.searchInput.value = "";
+
+      if (act === "tab") {
+        state.activeFilter = null;
+        state.activeTab = val;
+      } else {
+        state.activeTab = "all";
+        state.activeFilter = { type: act, value: val };
+      }
+      render();
+    });
+
+    els.filterTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      state.activeFilter = null;
+      state.activeTab = btn.dataset.tab;
+      render();
+    });
+
+    els.resultsContainer.addEventListener("click", (e) => {
+      const card = e.target.closest(".card");
+      if (!card) return;
+      const kind = card.dataset.kind;
+      const id = card.dataset.id;
+      if (kind === "person") openPersonDetail(id);
+      else if (kind === "schedule") openScheduleDetail(id);
+      else if (kind === "group") openGroupDetail(id);
+      else if (kind === "venue") openVenueDetail(id);
+    });
+
+    els.detailBody.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const val = copyBtn.dataset.copy;
+        navigator.clipboard && navigator.clipboard.writeText(val);
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy Number"; }, 1400);
+        return;
+      }
+      const linkCard = e.target.closest("[data-open-kind]");
+      if (!linkCard) return;
+      const kind = linkCard.dataset.openKind;
+      const id = linkCard.dataset.openId;
+      if (kind === "person") openPersonDetail(id);
+      else if (kind === "schedule") openScheduleDetail(id);
+    });
+
+    els.closeDetailBtn.addEventListener("click", () => els.detailModal.classList.add("hidden"));
+    els.detailModal.addEventListener("click", (e) => {
+      if (e.target === els.detailModal) els.detailModal.classList.add("hidden");
+    });
+
+    els.refreshBtn.addEventListener("click", async () => {
+      els.syncStatus.textContent = "Syncing...";
+      await syncPublicData();
+    });
+
+    els.opsBtn.addEventListener("click", () => {
+      els.opsError.classList.add("hidden");
+      els.appsUrlInput.value = getAppsScriptUrl();
+      els.opsPinInput.value = "";
+      els.opsModal.classList.remove("hidden");
+      els.opsPinInput.focus();
+    });
+
+    els.closeOpsBtn.addEventListener("click", () => els.opsModal.classList.add("hidden"));
+    els.opsModal.addEventListener("click", (e) => {
+      if (e.target === els.opsModal) els.opsModal.classList.add("hidden");
+    });
+
+    els.lockOpsBtn.addEventListener("click", async () => {
+      sessionStorage.removeItem(CACHE_OPS_KEY);
+      setModeUI("public");
+      await syncPublicData();
+      render();
+    });
+
+    els.opsForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      els.opsError.classList.add("hidden");
+      const customUrl = els.appsUrlInput.value.trim();
+      if (customUrl) {
+        localStorage.setItem(CUSTOM_URL_KEY, customUrl);
+      }
+      const appsUrl = getAppsScriptUrl();
+      if (!appsUrl) {
+        els.opsError.textContent = "Apps Script Web App URL is not configured yet. Follow SETUP_GUIDE.md to connect your Master Google Sheet.";
+        els.opsError.classList.remove("hidden");
+        return;
+      }
+      const pin = els.opsPinInput.value.trim();
+      if (!pin) return;
+
+      els.opsSubmitBtn.disabled = true;
+      els.opsSubmitBtn.textContent = "Verifying...";
+      try {
+        const res = await fetch(appsUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ mode: "ops", pin })
+        });
+        const json = await res.json();
+        if (!json.ok || json.mode !== "ops") {
+          throw new Error(json.message || json.error || "Invalid PIN");
+        }
+        state.data = json;
+        state.syncLabel = "Live Ops";
+        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(json));
+        setModeUI("ops");
+        updateSyncStatus();
+        els.opsModal.classList.add("hidden");
+        render();
+      } catch (err) {
+        els.opsError.textContent = err.message || "Unable to verify Ops PIN.";
+        els.opsError.classList.remove("hidden");
+      } finally {
+        els.opsSubmitBtn.disabled = false;
+        els.opsSubmitBtn.textContent = "Unlock Ops Mode";
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        els.detailModal.classList.add("hidden");
+        els.opsModal.classList.add("hidden");
+      }
+    });
+  }
+
+  function registerServiceWorker() {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  }
+
+  bindEvents();
+  loadInitialData().then(render);
+  registerServiceWorker();
+})();

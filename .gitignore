@@ -1,0 +1,9 @@
+master_sheet/
+*.xlsx
+*.csv
+*private*.json
+__pycache__/
+.venv/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,2568 @@
+{
+  "mode": "public",
+  "generated_at": "2026-12-11T15:58:41Z",
+  "conference": {
+    "name": "M3PM 2026",
+    "full_title": "Platinum Jubilee International Conference on Multiphysics, Multifunctional and Multiscale Phenomena in Mechanics",
+    "dates": "17-20 December 2026",
+    "venue": "IIT Kharagpur, West Bengal - 721302",
+    "official_phone": "03222-282918",
+    "official_email": "orgsecymech@mech.iitkgp.ac.in",
+    "website": "https://mmmpm2026.in"
+  },
+  "people": [
+    {
+      "person_id": "P001",
+      "name": "Prof. Ajay Kumar Sood",
+      "primary_category": "Chief Guest",
+      "all_categories": [
+        "Chief Guest"
+      ],
+      "roles": [
+        "Chief Guest (Inaugural Ceremony)"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Principal Scientific Advisor to the Government of India",
+      "institute": "Government of India",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P002",
+      "name": "Prof. Suman Chakraborty",
+      "primary_category": "Chief Patron",
+      "all_categories": [
+        "Chief Patron",
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker",
+        "Chief Patron"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Director; Director, IIT Kharagpur",
+      "institute": "Indian Institute of Technology Kharagpur; IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P003",
+      "name": "Prof. Poh Seng Lee",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Mechanical Engineering",
+      "institute": "National University of Singapore",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P004",
+      "name": "Prof. A. Senthil Kumar",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Mechanical Engineering",
+      "institute": "National University of Singapore",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P005",
+      "name": "Prof. Anil K. Bhowmick",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Chemical and Biomolecular Engineering",
+      "institute": "University of Houston",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P006",
+      "name": "Prof. Sushanta Mitra",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Mechanical and Mechatronics Engineering",
+      "institute": "University of Waterloo",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P007",
+      "name": "Prof. Manish K. Tiwari",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Mechanical Engineering",
+      "institute": "University College London",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P008",
+      "name": "Prof. Karl P. Travis",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "School of Chemical, Materials and Biological Engineering",
+      "institute": "University of Sheffield",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P009",
+      "name": "Prof. Erdogan Madenci",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Aerospace and Mechanical Engineering",
+      "institute": "University of Arizona",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P010",
+      "name": "Prof. Bidyut Baran Saha",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Mechanical Engineering",
+      "institute": "Kyushu University",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P011",
+      "name": "Prof. Jaywant H. Arakeri",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Mechanical Engineering",
+      "institute": "Indian Institute of Science Bangalore",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P012",
+      "name": "Prof. Gautam Biswas",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Mechanical Engineering, Birla Institute of Technology and Science Pilani",
+      "institute": "K K Birla Goa Campus",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P013",
+      "name": "Prof. Pradip Dutta",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Mechanical Engineering",
+      "institute": "Indian Institute of Science Bangalore",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P014",
+      "name": "Prof. Amit Agrawal",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Mechanical Engineering",
+      "institute": "Indian Institute of Technology Bombay",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P015",
+      "name": "Prof. Sanjay Mittal",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Aerospace Engineering",
+      "institute": "Indian Institute of Technology Kanpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P016",
+      "name": "Prof. Anirban Patra",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Metallurgical Engineering and Materials Science",
+      "institute": "Indian Institute of Technology Bombay",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P017",
+      "name": "Prof. Sudipto Mukherjee",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Mechanical Engineering",
+      "institute": "Indian Institute of Technology Delhi",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P018",
+      "name": "Prof. Biswajit Basu",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Civil, Structural & Environmental Engineering",
+      "institute": "Trinity College Dublin",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P019",
+      "name": "Prof. Ashoke De",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker",
+        "Technical Committee"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker",
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Aerospace Engineering; Aerospace Engineering",
+      "institute": "Indian Institute of Technology Kanpur; IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P020",
+      "name": "Prof. Mandar Inamdar",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Civil Engineering",
+      "institute": "Indian Institute of Technology Bombay",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P021",
+      "name": "Prof. Debraj Ghosh",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Civil Engineering",
+      "institute": "Indian Institute of Science Bangalore",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P022",
+      "name": "Prof. Sudib Kumar Mishra",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Civil Engineering",
+      "institute": "Indian Institute of Technology Kanpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P023",
+      "name": "Shri. Vivek Kumar",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Ansys (part of Synopsys)",
+      "institute": "Ansys (part of Synopsys)",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P024",
+      "name": "Prof. Achintya Mukhopadhyay",
+      "primary_category": "Speaker",
+      "all_categories": [
+        "Speaker"
+      ],
+      "roles": [
+        "Invited / Keynote Speaker"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Department of Mechanical Engineering",
+      "institute": "Jadavpur University",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P025",
+      "name": "Somnath Roy",
+      "primary_category": "Convener",
+      "all_categories": [
+        "Convener"
+      ],
+      "roles": [
+        "Conference Convener"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Organizing Committee",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P026",
+      "name": "Sanjay Gupta",
+      "primary_category": "Co-Convener",
+      "all_categories": [
+        "Co-Convener"
+      ],
+      "roles": [
+        "Conference Co-Convener"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Organizing Committee",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P027",
+      "name": "Puneet Patra",
+      "primary_category": "Co-Convener",
+      "all_categories": [
+        "Co-Convener"
+      ],
+      "roles": [
+        "Conference Co-Convener"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Organizing Committee",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P028",
+      "name": "Sushanta Kumar Panda",
+      "primary_category": "Co-Convener",
+      "all_categories": [
+        "Co-Convener"
+      ],
+      "roles": [
+        "Conference Co-Convener"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Organizing Committee",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P029",
+      "name": "Kiran Vijayan",
+      "primary_category": "Co-Convener",
+      "all_categories": [
+        "Co-Convener"
+      ],
+      "roles": [
+        "Conference Co-Convener"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Organizing Committee",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P030",
+      "name": "Prasun Jana",
+      "primary_category": "Co-Convener",
+      "all_categories": [
+        "Co-Convener"
+      ],
+      "roles": [
+        "Conference Co-Convener"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Organizing Committee",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P031",
+      "name": "Atul Jain",
+      "primary_category": "Secretary",
+      "all_categories": [
+        "Secretary",
+        "Technical Committee"
+      ],
+      "roles": [
+        "Organizing Secretary",
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Organizing Committee; Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P032",
+      "name": "Sunil Manohar Dash",
+      "primary_category": "Secretary",
+      "all_categories": [
+        "Secretary",
+        "Technical Committee"
+      ],
+      "roles": [
+        "Organizing Secretary",
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Organizing Committee; Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P033",
+      "name": "Korak Sarkar",
+      "primary_category": "Secretary",
+      "all_categories": [
+        "Secretary",
+        "Technical Committee"
+      ],
+      "roles": [
+        "Organizing Secretary",
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Organizing Committee; Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P034",
+      "name": "Purbarun Dhar",
+      "primary_category": "Treasurer",
+      "all_categories": [
+        "Treasurer",
+        "Technical Committee"
+      ],
+      "roles": [
+        "Conference Treasurer",
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Organizing Committee; Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P035",
+      "name": "Anirban Bhattacharya",
+      "primary_category": "Treasurer",
+      "all_categories": [
+        "Treasurer"
+      ],
+      "roles": [
+        "Conference Treasurer"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Organizing Committee",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P036",
+      "name": "Aditya Bandopadhyay",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P037",
+      "name": "Aghna Mukherjee",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P038",
+      "name": "Akshay Prakash",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P039",
+      "name": "Amardip Ghosh",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P040",
+      "name": "Ambatipudi A Mani Kalyani",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P041",
+      "name": "Amit Shaw",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Civil Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P042",
+      "name": "Amlan Dutta",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Metallurgical and Materials Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P043",
+      "name": "Anirban Bhattacharyya",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Ocean Engineering and Naval Architecture",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P044",
+      "name": "Antarip Poddar",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT-ISM Dhanbad",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P045",
+      "name": "Archana Arbind",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P046",
+      "name": "Arghya Deb",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Civil Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P047",
+      "name": "Bidyut Pal",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIEST Shibpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P048",
+      "name": "Biswanath Banerjee",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Civil Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P049",
+      "name": "Chetan Mistry",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P050",
+      "name": "Chirodeep Bakli",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Energy Science and Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P051",
+      "name": "Dipak Kumar Maiti",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P052",
+      "name": "Hari V Warrior",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Ocean Engineering and Naval Architecture",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P053",
+      "name": "Kaushik Mukherjee",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Delhi",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P054",
+      "name": "Manab Kumar Das",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P055",
+      "name": "Manas Chandra Ray",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P056",
+      "name": "Md Rushdie Ibne Islam",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Ocean Engineering and Naval Architecture",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P057",
+      "name": "Mohammed Rabius Sunny",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P058",
+      "name": "Prashant Kumar",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P059",
+      "name": "Priyam Chakraborty",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P060",
+      "name": "Rajaram Lakkaraju",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P061",
+      "name": "Ritwik Ghoshal",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Ocean Engineering and Naval Architecture",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P062",
+      "name": "Sai Siddhardh",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical and Aerospace Engineering",
+      "institute": "IIT Hyderabad",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P063",
+      "name": "Sandip Sarkar",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "Jadavpur University",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P064",
+      "name": "Sukanta Chakraborty",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Civil Engineering",
+      "institute": "IIT-ISM Dhanbad",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P065",
+      "name": "Sunita Mishra",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mining Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P066",
+      "name": "Supratik Mukhopadhyay",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kanpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P067",
+      "name": "Sushanta Chakraborty",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Civil Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P068",
+      "name": "Swapnadip De Chowdhury",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Ocean Engineering and Naval Architecture",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P069",
+      "name": "Vatsalya Sharma",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P070",
+      "name": "Vikranth Racherla",
+      "primary_category": "Technical Committee",
+      "all_categories": [
+        "Technical Committee"
+      ],
+      "roles": [
+        "Technical Committee Member"
+      ],
+      "groups": [],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P071",
+      "name": "Dr. Prabir Sikdar",
+      "primary_category": "Volunteer Leadership",
+      "all_categories": [
+        "Volunteer Leadership"
+      ],
+      "roles": [
+        "Volunteer Head"
+      ],
+      "groups": [
+        "Volunteer Head"
+      ],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P072",
+      "name": "Dr. Gangadhar",
+      "primary_category": "Volunteer Leadership",
+      "all_categories": [
+        "Volunteer Leadership"
+      ],
+      "roles": [
+        "Volunteer Co-Head 1"
+      ],
+      "groups": [
+        "Volunteer Co-Head 1"
+      ],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P073",
+      "name": "Akash J Vaidyan",
+      "primary_category": "Volunteer Leadership",
+      "all_categories": [
+        "Volunteer Leadership",
+        "Volunteer"
+      ],
+      "roles": [
+        "Volunteer Co-Head 2",
+        "Registration Desk (Main Volunteer)"
+      ],
+      "groups": [
+        "Volunteer Co-Head 2",
+        "Registration Desk"
+      ],
+      "department_or_affiliation": "Ocean Engineering and Naval Architecture",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P074",
+      "name": "M S Harihara Sudhan",
+      "primary_category": "Volunteer Leadership",
+      "all_categories": [
+        "Volunteer Leadership"
+      ],
+      "roles": [
+        "Volunteer Tech Support"
+      ],
+      "groups": [
+        "Volunteer Tech Support"
+      ],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P075",
+      "name": "Aswathy B Asok",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Female Participants Accommodation (Main Volunteer)"
+      ],
+      "groups": [
+        "Female Participants Accommodation"
+      ],
+      "department_or_affiliation": "Ocean Engineering and Naval Architecture",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P076",
+      "name": "Karishma Shaikh",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Female Participants Accommodation (Co-Volunteer)"
+      ],
+      "groups": [
+        "Female Participants Accommodation"
+      ],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P077",
+      "name": "Sauvik Sayan",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Male Participant Accommodation (Main Volunteer)",
+        "Inauguration + Plenary + Cultural (Male) (Main Volunteer)"
+      ],
+      "groups": [
+        "Male Participant Accommodation",
+        "Inauguration + Plenary + Cultural (Male)"
+      ],
+      "department_or_affiliation": "Cryogenic Engineering Centre",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P078",
+      "name": "Rohan Kundu",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Male Participant Accommodation (Co-Volunteer)"
+      ],
+      "groups": [
+        "Male Participant Accommodation"
+      ],
+      "department_or_affiliation": "Cryogenic Engineering Centre",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P079",
+      "name": "Arjun Garva",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Male Participant Accommodation (Co-Volunteer)"
+      ],
+      "groups": [
+        "Male Participant Accommodation"
+      ],
+      "department_or_affiliation": "Cryogenic Engineering Centre",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P080",
+      "name": "Abhishek Kumar Jaiswal",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Guest Hospitality (Main Volunteer)"
+      ],
+      "groups": [
+        "Guest Hospitality"
+      ],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P081",
+      "name": "Biswajit Tripathy",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Guest Hospitality (Co-Volunteer)"
+      ],
+      "groups": [
+        "Guest Hospitality"
+      ],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P082",
+      "name": "Ashutosh kumar",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Guest Hospitality (Co-Volunteer)"
+      ],
+      "groups": [
+        "Guest Hospitality"
+      ],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P083",
+      "name": "Smruti Ranjan Sahoo",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Guest Hospitality (Co-Volunteer)"
+      ],
+      "groups": [
+        "Guest Hospitality"
+      ],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P084",
+      "name": "Atul Harmukh",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Registration Desk (Main Volunteer)"
+      ],
+      "groups": [
+        "Registration Desk"
+      ],
+      "department_or_affiliation": "",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P085",
+      "name": "Mohammad Junaid Siddiqui",
+      "primary_category": "Volunteer Leadership",
+      "all_categories": [
+        "Volunteer Leadership"
+      ],
+      "roles": [
+        "Head of Technical Sessions"
+      ],
+      "groups": [
+        "Head of Technical Sessions"
+      ],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P086",
+      "name": "Grace Sudheer Kiran Ch",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (Gargi) (Main Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (Gargi)"
+      ],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P087",
+      "name": "Rinku",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (Gargi) (Co-Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (Gargi)"
+      ],
+      "department_or_affiliation": "Centre for Computational and Data Sciences (CCDS)",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P088",
+      "name": "Pedada Jagadish",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (Gargi) (Co-Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (Gargi)"
+      ],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P089",
+      "name": "Vikash Kumar",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (Maitreyi) (Main Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (Maitreyi)"
+      ],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P090",
+      "name": "Avik Saha",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (Maitreyi) (Co-Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (Maitreyi)"
+      ],
+      "department_or_affiliation": "Chemical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P091",
+      "name": "Md Faisal Shahab",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (Maitreyi) (Co-Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (Maitreyi)"
+      ],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P092",
+      "name": "Samrat",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (V3) (Main Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (V3)"
+      ],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P093",
+      "name": "Shivji Prasad Yadav",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (V3) (Co-Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (V3)"
+      ],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P094",
+      "name": "Shankar Pandit",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (V3) (Co-Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (V3)"
+      ],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P095",
+      "name": "Pranay",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (V4) (Main Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P096",
+      "name": "Siddharth",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (V4) (Co-Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "department_or_affiliation": "Centre for Computational and Data Sciences (CCDS)",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P097",
+      "name": "Souvik Guha",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (V4) (Co-Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "department_or_affiliation": "Mechanical Engineering",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P098",
+      "name": "Sahin Reja",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Poster Presentation (Main Volunteer)"
+      ],
+      "groups": [
+        "Poster Presentation"
+      ],
+      "department_or_affiliation": "",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P099",
+      "name": "Prosanjit Das",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Poster Presentation (Main Volunteer)"
+      ],
+      "groups": [
+        "Poster Presentation"
+      ],
+      "department_or_affiliation": "",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P100",
+      "name": "Boni Raghuram Naidu",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Ansys Workshop (Main Volunteer)"
+      ],
+      "groups": [
+        "Ansys Workshop"
+      ],
+      "department_or_affiliation": "",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P101",
+      "name": "Abdulrehaman Asif Bagwan",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Ansys Workshop (Main Volunteer)"
+      ],
+      "groups": [
+        "Ansys Workshop"
+      ],
+      "department_or_affiliation": "",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P102",
+      "name": "Tarun Teja Yadav",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Food (Main Volunteer)"
+      ],
+      "groups": [
+        "Food"
+      ],
+      "department_or_affiliation": "",
+      "institute": "IIT Kharagpur",
+      "public_notes": ""
+    }
+  ],
+  "schedule": [
+    {
+      "slot_id": "S001",
+      "day_key": "day1",
+      "day_label": "Day 1",
+      "date": "Thursday, 17 December 2026",
+      "start_time": "09:00",
+      "end_time": "17:00",
+      "format": "Pre-Conference Workshop",
+      "session_title": "Pre-Conference Workshop on ANSYS Fluent Multiphysics Modeling",
+      "tracks_summary": "Morning Session: Lecture 01: Introduction to Fluent and Discovery | Lecture 02: Latest Updates on Ansys Fluent | Workshop 01: Creating and Repairing Geometry in Discovery | Workshop 02: Fluent Single Window Workflow: Mixing Tee | Lecture 03: Battery Modeling | Workshop 03.1: Simulating a Single Battery Cell Using the MSMD Battery Model | Workshop 03.2: Simulating a 1P3S Battery Pack Using the Battery Model\nAfternoon Session: Lecture 04: Two-Way FSI Simulation | Workshop 04: FSI Simulation of a Hyper-Elastic Beam | Lecture 05: Dynamic Meshing | Workshop 05: Store Separation Using Overset Approach | Workshop Agenda ADVANCED",
+      "paper_ids": [],
+      "venue_code": "Workshop Venue",
+      "venue_full": "Pre-Conference Workshop Venue (IIT Kharagpur)",
+      "linked_speakers": [
+        "Shri. Vivek Kumar"
+      ],
+      "linked_volunteer_groups": [
+        "Ansys Workshop",
+        "Registration Desk",
+        "Volunteer Tech Support"
+      ],
+      "public_notes": "Conducted by Ansys (part of Synopsys) & infinipoint.ai (connect@infinipoint.ai)."
+    },
+    {
+      "slot_id": "S002",
+      "day_key": "day1",
+      "day_label": "Day 1",
+      "date": "Thursday, 17 December 2026",
+      "start_time": "11:00",
+      "end_time": "13:00",
+      "format": "Inauguration",
+      "session_title": "Inaugural Ceremony- Welcome address by Director, IIT Kharagpur",
+      "tracks_summary": "Inaugural Ceremony- Welcome address by Director, IIT Kharagpur\nChief Guests: Professor Ajay Kumar Sood",
+      "paper_ids": [],
+      "venue_code": "Kalidas Auditorium",
+      "venue_full": "Kalidas Auditorium",
+      "linked_speakers": [
+        "Prof. Ajay Kumar Sood",
+        "Prof. Suman Chakraborty"
+      ],
+      "linked_volunteer_groups": [
+        "Inauguration + Plenary + Cultural (Male)",
+        "Inauguration + Plenary + Cultural (Female)",
+        "Guest Hospitality"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S003",
+      "day_key": "day1",
+      "day_label": "Day 1",
+      "date": "Thursday, 17 December 2026",
+      "start_time": "15:00",
+      "end_time": "16:30",
+      "format": "Poster Session 1",
+      "session_title": "Poster Presentations - Session 1",
+      "tracks_summary": "Poster Presentations - Session 1",
+      "paper_ids": [],
+      "venue_code": "Foyer",
+      "venue_full": "Kalidas Auditorium Foyer",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Poster Presentation"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S004",
+      "day_key": "day1",
+      "day_label": "Day 1",
+      "date": "Thursday, 17 December 2026",
+      "start_time": "17:00",
+      "end_time": "18:30",
+      "format": "Parallel Keynotes",
+      "session_title": "Parallel Keynote Lectures",
+      "tracks_summary": "Track 1: Keynote +\nTrack 2: Keynote +",
+      "paper_ids": [],
+      "venue_code": "G+M",
+      "venue_full": "Gargi Auditorium (G) + Maitreyi Auditorium (M)",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S005",
+      "day_key": "day2",
+      "day_label": "Day 2",
+      "date": "Friday, 18 December 2026",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "format": "4T",
+      "session_title": "Parallel Contributed Sessions",
+      "tracks_summary": "Advanced Modeling & Simulation-I (CONF-2026-00262, CONF-2026-00065, CONF-2026-00002, CONF-2026-00093)\nComposites-I [CONF-2026-00039, CONF-2026-00041, CONF-2026-00113, CONF-2026-00117]\nMultiphase & Reacting Flows-I [CONF-2026-00060, CONF-2026-00015, CONF-2026-00080, CONF-2026-00048\nMultifunctional Metamaterials-I [CONF-2026-00017, CONF-2026-00088, CONF-2026-00004, CONF-2026-00035]",
+      "paper_ids": [
+        "CONF-2026-00262",
+        "CONF-2026-00065",
+        "CONF-2026-00002",
+        "CONF-2026-00093",
+        "CONF-2026-00039",
+        "CONF-2026-00041",
+        "CONF-2026-00113",
+        "CONF-2026-00117",
+        "CONF-2026-00060",
+        "CONF-2026-00015",
+        "CONF-2026-00080",
+        "CONF-2026-00048",
+        "CONF-2026-00017",
+        "CONF-2026-00088",
+        "CONF-2026-00004",
+        "CONF-2026-00035"
+      ],
+      "venue_code": "G + M + V3 + V4",
+      "venue_full": "Gargi (G) + Maitreyi (M) + V3 + V4",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S006",
+      "day_key": "day2",
+      "day_label": "Day 2",
+      "date": "Friday, 18 December 2026",
+      "start_time": "10:30",
+      "end_time": "11:30",
+      "format": "Plenary",
+      "session_title": "Plenary Lecture",
+      "tracks_summary": "Plenary Lecture",
+      "paper_ids": [],
+      "venue_code": "Kalidas Auditorium",
+      "venue_full": "Kalidas Auditorium",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Inauguration + Plenary + Cultural (Male)",
+        "Inauguration + Plenary + Cultural (Female)",
+        "Guest Hospitality"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S007",
+      "day_key": "day2",
+      "day_label": "Day 2",
+      "date": "Friday, 18 December 2026",
+      "start_time": "11:45",
+      "end_time": "13:25",
+      "format": "1KEYNOTE + 4T",
+      "session_title": "Parallel Technical Sessions",
+      "tracks_summary": "Advanced Modeling & Simulation-II Keynote + [CONF-2026-00090, CONF-2026-00075, CONF-2026-00085, CONF-2026-00263]\nBiomechanics -I Keynote + (CONF-2026-00272, CONF-2026-00107, CONF-2026-00122, CONF-2026-00149)\nEnergy-I Keynote + (CONF-2026-00078, CONF-2026-00134, CONF-2026-00249)\nMultifunctional Metamaterials-II Keynote + [CONF-2026-00032, CONF-2026-00137, CONF-2026-00140]",
+      "paper_ids": [
+        "CONF-2026-00090",
+        "CONF-2026-00075",
+        "CONF-2026-00085",
+        "CONF-2026-00263",
+        "CONF-2026-00272",
+        "CONF-2026-00107",
+        "CONF-2026-00122",
+        "CONF-2026-00149",
+        "CONF-2026-00078",
+        "CONF-2026-00134",
+        "CONF-2026-00249",
+        "CONF-2026-00032",
+        "CONF-2026-00137",
+        "CONF-2026-00140"
+      ],
+      "venue_code": "G + M + V3 + V4",
+      "venue_full": "Gargi (G) + Maitreyi (M) + V3 + V4",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S008",
+      "day_key": "day2",
+      "day_label": "Day 2",
+      "date": "Friday, 18 December 2026",
+      "start_time": "15:15",
+      "end_time": "17:00",
+      "format": "1 KEYNOTE +3T",
+      "session_title": "Parallel Contributed Sessions",
+      "tracks_summary": "Failure & Damage-I Keynote + (CONF-2026-00028, CONF-2026-00045, CONF-2026-00094, CONF-2026-00008)\nFluid-Structure Interaction-I Keynote + [CONF-2026-00235, CONF-2026-00084, CONF-2026-00077, CONF-2026-00016]\nComposites-II [CONF-2026-00064, CONF-2026-00206 CONF-2026-00178]",
+      "paper_ids": [
+        "CONF-2026-00028",
+        "CONF-2026-00045",
+        "CONF-2026-00094",
+        "CONF-2026-00008",
+        "CONF-2026-00235",
+        "CONF-2026-00084",
+        "CONF-2026-00077",
+        "CONF-2026-00016",
+        "CONF-2026-00064",
+        "CONF-2026-00206",
+        "CONF-2026-00178"
+      ],
+      "venue_code": "G + M + V3 + V4",
+      "venue_full": "Gargi (G) + Maitreyi (M) + V3 + V4",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S009",
+      "day_key": "day2",
+      "day_label": "Day 2",
+      "date": "Friday, 18 December 2026",
+      "start_time": "17:15",
+      "end_time": "18:40",
+      "format": "1KEYNOTE + 3T",
+      "session_title": "Parallel Technical Sessions",
+      "tracks_summary": "Advanced Modeling & Simulation-III Keynote + (CONF-2026-00121, CONF-2026-00105, CONF-2026-00138)\nEnergy-II Keynote + (CONF-2026-00282, CONF-2026-00288, CONF-2026-00181)\nBiomechanics-II Keynote + (CONF-2026-00218, CONF-2026-00212, CONF-2026-00270)\nMicrofluidics-I Keynote + [CONF-2026-00130, CONF-2026-00195, CONF-2026-00234]",
+      "paper_ids": [
+        "CONF-2026-00121",
+        "CONF-2026-00105",
+        "CONF-2026-00138",
+        "CONF-2026-00282",
+        "CONF-2026-00288",
+        "CONF-2026-00181",
+        "CONF-2026-00218",
+        "CONF-2026-00212",
+        "CONF-2026-00270",
+        "CONF-2026-00130",
+        "CONF-2026-00195",
+        "CONF-2026-00234"
+      ],
+      "venue_code": "G + M + V3 + V4",
+      "venue_full": "Gargi (G) + Maitreyi (M) + V3 + V4",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S010",
+      "day_key": "day2",
+      "day_label": "Day 2",
+      "date": "Friday, 18 December 2026",
+      "start_time": "19:00",
+      "end_time": "Onwards",
+      "format": "Social Event",
+      "session_title": "Cultural Program & Gala Dinner",
+      "tracks_summary": "Cultural Program & Gala Dinner",
+      "paper_ids": [],
+      "venue_code": "Kalidas Auditorium & Foyer",
+      "venue_full": "Kalidas Auditorium & Foyer",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Inauguration + Plenary + Cultural (Male)",
+        "Inauguration + Plenary + Cultural (Female)",
+        "Guest Hospitality",
+        "Food"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S011",
+      "day_key": "day3",
+      "day_label": "Day 3",
+      "date": "Saturday, 19 December 2026",
+      "start_time": "09:00",
+      "end_time": "10:00",
+      "format": "4T",
+      "session_title": "Parallel Contributed Sessions",
+      "tracks_summary": "Micro & Nano Mechanics-I [CONF-2026-00063, CONF-2026-00062, CONF-2026-00095, CONF-2026-00136]\nMultiphase & Reacting Flows-II [CONF-2026-00110 CONF-2026-00203, CONF-2026-00058, CONF-2026-00066]\nBiomechanics-III (CONF-2026-00271, CONF-2026-00274, CONF-2026-00279)\nMultifunctional Metamaterials-IV [CONF-2026-00202 CONF-2026-00025, CONF-2026-00276, CONF-2026-00259]",
+      "paper_ids": [
+        "CONF-2026-00063",
+        "CONF-2026-00062",
+        "CONF-2026-00095",
+        "CONF-2026-00136",
+        "CONF-2026-00110",
+        "CONF-2026-00203",
+        "CONF-2026-00058",
+        "CONF-2026-00066",
+        "CONF-2026-00271",
+        "CONF-2026-00274",
+        "CONF-2026-00279",
+        "CONF-2026-00202",
+        "CONF-2026-00025",
+        "CONF-2026-00276",
+        "CONF-2026-00259"
+      ],
+      "venue_code": "G + M + V3 + V4",
+      "venue_full": "Gargi (G) + Maitreyi (M) + V3 + V4",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S012",
+      "day_key": "day3",
+      "day_label": "Day 3",
+      "date": "Saturday, 19 December 2026",
+      "start_time": "10:30",
+      "end_time": "11:55",
+      "format": "1KEYNOTE + 3T/5T",
+      "session_title": "Parallel Technical Sessions",
+      "tracks_summary": "Advanced Modeling & Simulation-IV (CONF-2026-00238, CONF-2026-00047, CONF-2026-00040, CONF-2026-00236, CONF-2026-00281)\nFailure & Damage-II Keynote + (CONF-2026-00087, CONF-2026-00089, CONF-2026-00049)\nMicro & Nano Mechanics-II Keynote + [CONF-2026-00180, CONF-2026-00207, CONF-2026-00213]\nFluid-Structure Interaction-II Keynote + (CONF-2026-00152, CONF-2026-00083, CONF-2026-00226)",
+      "paper_ids": [
+        "CONF-2026-00238",
+        "CONF-2026-00047",
+        "CONF-2026-00040",
+        "CONF-2026-00236",
+        "CONF-2026-00281",
+        "CONF-2026-00087",
+        "CONF-2026-00089",
+        "CONF-2026-00049",
+        "CONF-2026-00180",
+        "CONF-2026-00207",
+        "CONF-2026-00213",
+        "CONF-2026-00152",
+        "CONF-2026-00083",
+        "CONF-2026-00226"
+      ],
+      "venue_code": "G + M + V3 + V4",
+      "venue_full": "Gargi (G) + Maitreyi (M) + V3 + V4",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S013",
+      "day_key": "day3",
+      "day_label": "Day 3",
+      "date": "Saturday, 19 December 2026",
+      "start_time": "12:10",
+      "end_time": "13:40",
+      "format": "1KEYNOTE + 3T",
+      "session_title": "Parallel Technical Sessions",
+      "tracks_summary": "Advanced Modeling & Simulation-V (CONF-2026-00018, CONF-2026-00070, CONF-2026-00098, CONF-2026-00111, CONF-2026-00118, CONF-2026-00127)\nFailure & Damage -III Keynote + (CONF-2026-00076, CONF-2026-00177, CONF-2026-00114)\nMicrofluidics-II Keynote + [CONF-2026-00197 CONF-2026-00196, CONF-2026-00200]\nMultifunctional Metamaterials-III Keynote + [CONF-2026-00183, CONF-2026-00030, CONF-2026-00185]",
+      "paper_ids": [
+        "CONF-2026-00018",
+        "CONF-2026-00070",
+        "CONF-2026-00098",
+        "CONF-2026-00111",
+        "CONF-2026-00118",
+        "CONF-2026-00127",
+        "CONF-2026-00076",
+        "CONF-2026-00177",
+        "CONF-2026-00114",
+        "CONF-2026-00197",
+        "CONF-2026-00196",
+        "CONF-2026-00200",
+        "CONF-2026-00183",
+        "CONF-2026-00030",
+        "CONF-2026-00185"
+      ],
+      "venue_code": "G + M + V3 + V4",
+      "venue_full": "Gargi (G) + Maitreyi (M) + V3 + V4",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S014",
+      "day_key": "day3",
+      "day_label": "Day 3",
+      "date": "Saturday, 19 December 2026",
+      "start_time": "15:00",
+      "end_time": "16:15",
+      "format": "5T",
+      "session_title": "Parallel Contributed Sessions",
+      "tracks_summary": "Advanced Modeling & Simulation-VI (CONF-2026-00179, CONF-2026-00186, CONF-2026-00188, CONF-2026-00264, CONF-2026-00277)\nMultiphase & Reacting Flows-III [CONF-2026-00091, CONF-2026-00038, CONF-2026-00102, CONF-2026-00106, CONF-2026-00034]\nImpact & Crash-I [CONF-2026-00022, CONF-2026-00194, CONF-2026-00240, CONF-2026-00081, CONF-2026-00210]\nMultifunctional Metamaterials-V [CONF-2026-00100, CONF-2026-00050, CONF-2026-00184, CONF-2026-00290, CONF-2026-00174]",
+      "paper_ids": [
+        "CONF-2026-00179",
+        "CONF-2026-00186",
+        "CONF-2026-00188",
+        "CONF-2026-00264",
+        "CONF-2026-00277",
+        "CONF-2026-00091",
+        "CONF-2026-00038",
+        "CONF-2026-00102",
+        "CONF-2026-00106",
+        "CONF-2026-00034",
+        "CONF-2026-00022",
+        "CONF-2026-00194",
+        "CONF-2026-00240",
+        "CONF-2026-00081",
+        "CONF-2026-00210",
+        "CONF-2026-00100",
+        "CONF-2026-00050",
+        "CONF-2026-00184",
+        "CONF-2026-00290",
+        "CONF-2026-00174"
+      ],
+      "venue_code": "G + M + V3 + V4",
+      "venue_full": "Gargi (G) + Maitreyi (M) + V3 + V4",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S015",
+      "day_key": "day3",
+      "day_label": "Day 3",
+      "date": "Saturday, 19 December 2026",
+      "start_time": "16:15",
+      "end_time": "17:15",
+      "format": "Poster Session 2",
+      "session_title": "Poster Presentations - Session 2",
+      "tracks_summary": "Poster Presentations - Session 2",
+      "paper_ids": [],
+      "venue_code": "Foyer",
+      "venue_full": "Kalidas Auditorium Foyer",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Poster Presentation"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S016",
+      "day_key": "day3",
+      "day_label": "Day 3",
+      "date": "Saturday, 19 December 2026",
+      "start_time": "17:15",
+      "end_time": "18:40",
+      "format": "1KEYNOTE + 3T",
+      "session_title": "Parallel Technical Sessions",
+      "tracks_summary": "Composites-III Keynote + [CONF-2026-00244, CONF-2026-00222, CONF-2026-00154]\nFluid-Structure Interaction-III [CONF-2026-00229, CONF-2026-00230, CONF-2026-00231, CONF-2026-00248]\nFailure & Damage-IV (CONF-2026-00209, CONF-2026-00124, CONF-2026-00225, CONF-2026-00198)\nMultiphase & Reacting Flows-IV Keynote + [CONF-2026-00097, CONF-2026-00164, CONF-2026-00167, CONF-2026-00079]",
+      "paper_ids": [
+        "CONF-2026-00244",
+        "CONF-2026-00222",
+        "CONF-2026-00154",
+        "CONF-2026-00229",
+        "CONF-2026-00230",
+        "CONF-2026-00231",
+        "CONF-2026-00248",
+        "CONF-2026-00209",
+        "CONF-2026-00124",
+        "CONF-2026-00225",
+        "CONF-2026-00198",
+        "CONF-2026-00097",
+        "CONF-2026-00164",
+        "CONF-2026-00167",
+        "CONF-2026-00079"
+      ],
+      "venue_code": "G + M + V3 + V4",
+      "venue_full": "Gargi (G) + Maitreyi (M) + V3 + V4",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S017",
+      "day_key": "day4",
+      "day_label": "Day 4",
+      "date": "Sunday, 20 December 2026",
+      "start_time": "09:00",
+      "end_time": "10:30",
+      "format": "6T",
+      "session_title": "Parallel Contributed Sessions",
+      "tracks_summary": "Advanced Modeling & Simulation-VII (CONF-2026-00161, CONF-2026-00278, CONF-2026-00148, CONF-2026-00069, CONF-2026-00103, CONF-2026-00120, CONF-2026-00192)\nComposites-IV [CONF-2026-00267, CONF-2026-00257, CONF-2026-00251, CONF-2026-00031, CONF-2026-00055, CONF-2026-00123]\nFluid-Structure Interaction-IV [CONF-2026-00026, CONF-2026-00255, CONF-2026-00260, CONF-2026-00029, CONF-2026-00132, CONF-2026-00215]\nMicro & Nano Mechanics-III [CONF-2026-00219, CONF-2026-00187, CONF-2026-00119]",
+      "paper_ids": [
+        "CONF-2026-00161",
+        "CONF-2026-00278",
+        "CONF-2026-00148",
+        "CONF-2026-00069",
+        "CONF-2026-00103",
+        "CONF-2026-00120",
+        "CONF-2026-00192",
+        "CONF-2026-00267",
+        "CONF-2026-00257",
+        "CONF-2026-00251",
+        "CONF-2026-00031",
+        "CONF-2026-00055",
+        "CONF-2026-00123",
+        "CONF-2026-00026",
+        "CONF-2026-00255",
+        "CONF-2026-00260",
+        "CONF-2026-00029",
+        "CONF-2026-00132",
+        "CONF-2026-00215",
+        "CONF-2026-00219",
+        "CONF-2026-00187",
+        "CONF-2026-00119"
+      ],
+      "venue_code": "G + M + V3 + V4",
+      "venue_full": "Gargi (G) + Maitreyi (M) + V3 + V4",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S018",
+      "day_key": "day4",
+      "day_label": "Day 4",
+      "date": "Sunday, 20 December 2026",
+      "start_time": "11:00",
+      "end_time": "12:30",
+      "format": "6T",
+      "session_title": "Parallel Contributed Sessions",
+      "tracks_summary": "Advanced Modeling & Simulation-VIII\nBiomechanics-IV (CONF-2026-00109, CONF-2026-00006, CONF-2026-00165, CONF-2026-00237, CONF-2026-00056)\nMicrofluidics-III [CONF-2026-00227, CONF-2026-00268, CONF-2026-00059]",
+      "paper_ids": [
+        "CONF-2026-00109",
+        "CONF-2026-00006",
+        "CONF-2026-00165",
+        "CONF-2026-00237",
+        "CONF-2026-00056",
+        "CONF-2026-00227",
+        "CONF-2026-00268",
+        "CONF-2026-00059"
+      ],
+      "venue_code": "G + M + V3 + V4",
+      "venue_full": "Gargi (G) + Maitreyi (M) + V3 + V4",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)",
+        "Session (Keynote + Paper) (Maitreyi)",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    },
+    {
+      "slot_id": "S019",
+      "day_key": "day4",
+      "day_label": "Day 4",
+      "date": "Sunday, 20 December 2026",
+      "start_time": "12:45",
+      "end_time": "",
+      "format": "Closing",
+      "session_title": "Valedictory & Closing Ceremony",
+      "tracks_summary": "Valedictory & Closing Ceremony",
+      "paper_ids": [],
+      "venue_code": "G",
+      "venue_full": "Gargi Auditorium (G)",
+      "linked_speakers": [],
+      "linked_volunteer_groups": [
+        "Session (Keynote + Paper) (Gargi)",
+        "Inauguration + Plenary + Cultural (Male)",
+        "Inauguration + Plenary + Cultural (Female)"
+      ],
+      "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
+    }
+  ],
+  "volunteer_groups": [
+    {
+      "group_id": "VG-volunteer-head",
+      "group_name": "Volunteer Head",
+      "zone_or_venue": "Overall Campus & Operations",
+      "main_volunteers": [
+        "Dr. Prabir Sikdar"
+      ],
+      "co_volunteers": [],
+      "filled_count": 1,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Overall coordination across all volunteer teams and committees."
+    },
+    {
+      "group_id": "VG-volunteer-co-head-1",
+      "group_name": "Volunteer Co-Head 1",
+      "zone_or_venue": "Overall Campus & Operations",
+      "main_volunteers": [
+        "Dr. Gangadhar"
+      ],
+      "co_volunteers": [],
+      "filled_count": 1,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Co-head coordination across sessions, hospitality, and volunteer deployment."
+    },
+    {
+      "group_id": "VG-volunteer-co-head-2",
+      "group_name": "Volunteer Co-Head 2",
+      "zone_or_venue": "Overall Campus & Operations",
+      "main_volunteers": [
+        "Akash J Vaidyan"
+      ],
+      "co_volunteers": [],
+      "filled_count": 1,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Co-head coordination across registration and operations."
+    },
+    {
+      "group_id": "VG-volunteer-tech-support",
+      "group_name": "Volunteer Tech Support",
+      "zone_or_venue": "Tech & Digital Desk",
+      "main_volunteers": [
+        "M S Harihara Sudhan"
+      ],
+      "co_volunteers": [],
+      "filled_count": 1,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "AV, digital directory, presentation slides, and technical troubleshooting."
+    },
+    {
+      "group_id": "VG-female-participants-accommodation",
+      "group_name": "Female Participants Accommodation",
+      "zone_or_venue": "SN/IG Hall & Partner Hotels",
+      "main_volunteers": [
+        "Aswathy B Asok"
+      ],
+      "co_volunteers": [
+        "Karishma Shaikh"
+      ],
+      "filled_count": 2,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Check-in support and room coordination for female participants."
+    },
+    {
+      "group_id": "VG-male-participant-accommodation",
+      "group_name": "Male Participant Accommodation",
+      "zone_or_venue": "RK Hall & Partner Hotels",
+      "main_volunteers": [
+        "Sauvik Sayan"
+      ],
+      "co_volunteers": [
+        "Rohan Kundu",
+        "Arjun Garva"
+      ],
+      "filled_count": 3,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Check-in support and room coordination for male participants."
+    },
+    {
+      "group_id": "VG-guest-hospitality",
+      "group_name": "Guest Hospitality",
+      "zone_or_venue": "Kalidas / Guest Houses / Pickup",
+      "main_volunteers": [
+        "Abhishek Kumar Jaiswal"
+      ],
+      "co_volunteers": [
+        "Biswajit Tripathy",
+        "Ashutosh kumar",
+        "Smruti Ranjan Sahoo"
+      ],
+      "filled_count": 4,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "VIP, chief guest, and speaker reception, local escort, and hospitality."
+    },
+    {
+      "group_id": "VG-registration-desk",
+      "group_name": "Registration Desk",
+      "zone_or_venue": "Main Registration Foyer",
+      "main_volunteers": [
+        "Akash J Vaidyan",
+        "Atul Harmukh"
+      ],
+      "co_volunteers": [],
+      "filled_count": 2,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Participant check-in, ID badges, conference kits, and helpdesk."
+    },
+    {
+      "group_id": "VG-head-of-technical-sessions",
+      "group_name": "Head of Technical Sessions",
+      "zone_or_venue": "G + M + V3 + V4",
+      "main_volunteers": [
+        "Mohammad Junaid Siddiqui"
+      ],
+      "co_volunteers": [],
+      "filled_count": 1,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Overall supervision of all parallel technical and keynote halls."
+    },
+    {
+      "group_id": "VG-session-keynote-paper-gargi",
+      "group_name": "Session (Keynote + Paper) (Gargi)",
+      "zone_or_venue": "Gargi Auditorium (G)",
+      "main_volunteers": [
+        "Grace Sudheer Kiran Ch"
+      ],
+      "co_volunteers": [
+        "Rinku",
+        "Pedada Jagadish"
+      ],
+      "filled_count": 3,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Hall management, session timer, mic runners, and AV support in Gargi."
+    },
+    {
+      "group_id": "VG-session-keynote-paper-maitreyi",
+      "group_name": "Session (Keynote + Paper) (Maitreyi)",
+      "zone_or_venue": "Maitreyi Auditorium (M)",
+      "main_volunteers": [
+        "Vikash Kumar"
+      ],
+      "co_volunteers": [
+        "Avik Saha",
+        "Md Faisal Shahab"
+      ],
+      "filled_count": 3,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Hall management, session timer, mic runners, and AV support in Maitreyi."
+    },
+    {
+      "group_id": "VG-session-keynote-paper-v3",
+      "group_name": "Session (Keynote + Paper) (V3)",
+      "zone_or_venue": "V3 Hall",
+      "main_volunteers": [
+        "Samrat"
+      ],
+      "co_volunteers": [
+        "Shivji Prasad Yadav",
+        "Shankar Pandit"
+      ],
+      "filled_count": 3,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Hall management, session timer, mic runners, and AV support in V3."
+    },
+    {
+      "group_id": "VG-session-keynote-paper-v4",
+      "group_name": "Session (Keynote + Paper) (V4)",
+      "zone_or_venue": "V4 Hall",
+      "main_volunteers": [
+        "Pranay"
+      ],
+      "co_volunteers": [
+        "Siddharth",
+        "Souvik Guha"
+      ],
+      "filled_count": 3,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Hall management, session timer, mic runners, and AV support in V4."
+    },
+    {
+      "group_id": "VG-inauguration-plenary-cultural-male",
+      "group_name": "Inauguration + Plenary + Cultural (Male)",
+      "zone_or_venue": "Kalidas Auditorium & Foyer",
+      "main_volunteers": [
+        "Sauvik Sayan"
+      ],
+      "co_volunteers": [],
+      "filled_count": 1,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Stage, seating, ushering, and guest movement for main auditorium events."
+    },
+    {
+      "group_id": "VG-inauguration-plenary-cultural-female",
+      "group_name": "Inauguration + Plenary + Cultural (Female)",
+      "zone_or_venue": "Kalidas Auditorium & Foyer",
+      "main_volunteers": [],
+      "co_volunteers": [],
+      "filled_count": 0,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Stage, seating, ushering, and guest movement for main auditorium events."
+    },
+    {
+      "group_id": "VG-poster-presentation",
+      "group_name": "Poster Presentation",
+      "zone_or_venue": "Foyer",
+      "main_volunteers": [
+        "Sahin Reja",
+        "Prosanjit Das"
+      ],
+      "co_volunteers": [],
+      "filled_count": 2,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Poster boards, mounting pins, presenter check-in, and session flow."
+    },
+    {
+      "group_id": "VG-ansys-workshop",
+      "group_name": "Ansys Workshop",
+      "zone_or_venue": "Pre-Conference Workshop Venue",
+      "main_volunteers": [
+        "Boni Raghuram Naidu",
+        "Abdulrehaman Asif Bagwan"
+      ],
+      "co_volunteers": [],
+      "filled_count": 2,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Participant check-in, software/lab readiness, and ANSYS team coordination."
+    },
+    {
+      "group_id": "VG-food",
+      "group_name": "Food",
+      "zone_or_venue": "Dining / Foyer Refreshments",
+      "main_volunteers": [
+        "Tarun Teja Yadav"
+      ],
+      "co_volunteers": [],
+      "filled_count": 1,
+      "reporting_time": "08:30 AM (Daily Briefing)",
+      "responsibilities": "Breakfast, lunch, tea breaks, and gala dinner logistics."
+    }
+  ],
+  "venues_info": [
+    {
+      "item_id": "V001",
+      "category": "Conference Helpline",
+      "title": "M3PM 2026 Official Secretariat & Helpline",
+      "location_or_code": "Kalidas Auditorium, IIT Kharagpur - 721302",
+      "details": "Organized jointly by the Departments of Mechanical Engineering, Aerospace Engineering, Civil Engineering, and Ocean Engineering and Naval Architecture, IIT Kharagpur.",
+      "official_contact": "Phone: 03222-282918 | Email: orgsecymech@mech.iitkgp.ac.in",
+      "linked_volunteer_groups": [
+        "Volunteer Head",
+        "Volunteer Co-Head 1",
+        "Registration Desk"
+      ]
+    },
+    {
+      "item_id": "V002",
+      "category": "Venue Hall",
+      "title": "Kalidas Auditorium & Foyer",
+      "location_or_code": "Kalidas Auditorium / Foyer",
+      "details": "Hosts Inaugural Ceremony, Plenary Lecture, Poster Sessions 1 & 2, and Cultural Program & Gala Dinner.",
+      "official_contact": "03222-282918",
+      "linked_volunteer_groups": [
+        "Inauguration + Plenary + Cultural (Male)",
+        "Inauguration + Plenary + Cultural (Female)",
+        "Poster Presentation",
+        "Food"
+      ]
+    },
+    {
+      "item_id": "V003",
+      "category": "Venue Hall",
+      "title": "Gargi Auditorium (G)",
+      "location_or_code": "G",
+      "details": "Parallel Keynote, Technical & Contributed Sessions, plus Day 4 Valedictory & Closing Ceremony.",
+      "official_contact": "03222-282918",
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Gargi)"
+      ]
+    },
+    {
+      "item_id": "V004",
+      "category": "Venue Hall",
+      "title": "Maitreyi Auditorium (M)",
+      "location_or_code": "M",
+      "details": "Parallel Keynote, Technical, and Contributed Sessions across Days 1 to 4.",
+      "official_contact": "03222-282918",
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (Maitreyi)"
+      ]
+    },
+    {
+      "item_id": "V005",
+      "category": "Venue Hall",
+      "title": "V3 Hall & V4 Hall",
+      "location_or_code": "V3 / V4",
+      "details": "Parallel Technical and Contributed Sessions across Days 2 to 4.",
+      "official_contact": "03222-282918",
+      "linked_volunteer_groups": [
+        "Head of Technical Sessions",
+        "Session (Keynote + Paper) (V3)",
+        "Session (Keynote + Paper) (V4)"
+      ]
+    },
+    {
+      "item_id": "V006",
+      "category": "Student Accommodation",
+      "title": "IIT Kharagpur Student Hostels (RK Hall & SN/IG Hall)",
+      "location_or_code": "RK Hall (Male) | SN/IG Hall (Female)",
+      "details": "On-campus hostel accommodation arranged on payment basis for registered student participants.",
+      "official_contact": "orgsecymech@mech.iitkgp.ac.in",
+      "linked_volunteer_groups": [
+        "Male Participant Accommodation",
+        "Female Participants Accommodation"
+      ]
+    },
+    {
+      "item_id": "V007",
+      "category": "Partner Hotel",
+      "title": "Hotel Greenland Towers (Kharagpur)",
+      "location_or_code": "Rupnarayanpur Industrial Area, Kharagpur - 721301",
+      "details": "Special M3PM 2026 tariffs (incl. 5% GST): Royal Deluxe Rs. 3,192 (with breakfast) / Rs. 2,993 (without); Executive Rs. 4,032 / Rs. 3,780; Four Bed Rs. 4,368 / Rs. 4,095; Executive Suite Rs. 6,720 / Rs. 6,300. Check-in 01:00 PM | Check-out 11:00 AM.",
+      "official_contact": "Phone: +91-9679078882 / 8371894462 / (03222) 291573 | Email: hotelgreenlandtowers@gmail.com",
+      "linked_volunteer_groups": [
+        "Guest Hospitality",
+        "Male Participant Accommodation",
+        "Female Participants Accommodation"
+      ]
+    },
+    {
+      "item_id": "V008",
+      "category": "Partner Hotel",
+      "title": "Wonder Country Club & Resort (Kharagpur)",
+      "location_or_code": "Rusinda, Near Chowrangee, Kharagpur - 721305",
+      "details": "Special M3PM 2026 corporate rates (+5% GST): Double Deluxe EP Rs. 3,200 / CP Rs. 3,500-3,800; Super Deluxe EP Rs. 3,600 / CP Rs. 3,800-4,000; Executive EP Rs. 3,800 / CP Rs. 4,000-4,200; Luxury Suite EP Rs. 5,600 / CP Rs. 5,999-6,199. Mention M3PM2026 in booking email. Check-in 12:00 PM | Check-out 10:00 AM.",
+      "official_contact": "Mrinal Atta (Front Office Manager): +91 7363002061 / 6296902099 | reservation@wondercountryclubandresort.com",
+      "linked_volunteer_groups": [
+        "Guest Hospitality",
+        "Male Participant Accommodation",
+        "Female Participants Accommodation"
+      ]
+    }
+  ]
+}
