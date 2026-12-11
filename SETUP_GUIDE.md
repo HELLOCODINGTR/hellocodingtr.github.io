@@ -10,10 +10,14 @@ Follow these steps once to make the search web app live and continuously updatab
 
 ## Step 2: Activate Live Sync with the Volunteer Sheet
 
-1. Open the `Volunteer_Live_Mirror` tab in your Master Google Sheet.
-2. Click cell `A2` (which contains `=IMPORTRANGE(...)`).
-3. A blue **Allow access** prompt will appear. Click **Allow access**.
-4. Confirm that all rows from the official Volunteer Google Sheet immediately populate starting at row 2. From now on, whenever task heads fill in co-volunteer names or phone numbers in the original volunteer sheet, `Volunteer_Live_Mirror` updates automatically.
+1. Make sure you completed **File -> Save as Google Sheets** first (confirm the green `.XLSX` badge next to the title at the top is gone; `IMPORTRANGE` does not run in `.XLSX` preview/compatibility mode).
+2. Open the `Volunteer_Live_Mirror` tab in the native Google Sheet.
+3. Because Excel does not have `IMPORTRANGE`, `.xlsx` conversion can store `A2` as plain text or `_xlfn.IMPORTRANGE`. Clear cell `A2`, paste this exact formula, and press **Enter**:
+   ```text
+   =IMPORTRANGE("1VFywA_8bWWhjopQOidiI3M7KxG96Ms_IigQet8K9I-M", "A1:G200")
+   ```
+4. Cell `A2` will display `#REF!`. Do **not** double-click into edit mode; single-click or hover your mouse over `A2` until the popup card appears with the blue **Allow access** button, then click **Allow access**.
+5. Confirm that all rows from the official Volunteer Google Sheet immediately populate starting at row 2. From now on, whenever task heads fill in co-volunteer names or phone numbers in the original volunteer sheet, `Volunteer_Live_Mirror` updates automatically.
 
 ## Step 3: Deploy the Google Apps Script Backend
 
