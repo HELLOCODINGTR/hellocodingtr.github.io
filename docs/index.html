@@ -60,10 +60,10 @@
         <button type="button" class="pill" data-action="day" data-value="day3">Day 3 (Dec 19)</button>
         <button type="button" class="pill" data-action="day" data-value="day4">Day 4 (Dec 20)</button>
         <button type="button" class="pill" data-action="tab" data-value="groups">Volunteers</button>
-        <button type="button" class="pill" data-action="category" data-value="Speaker">Speakers</button>
-        <button type="button" class="pill" data-action="category" data-value="OrganizingCommittee">Organizing Committee</button>
+        <button type="button" class="pill" data-action="tab" data-value="speakers">Speakers</button>
+        <button type="button" class="pill" data-action="tab" data-value="organizers">Organizing Committee</button>
         <button type="button" class="pill" data-action="category" data-value="Technical Committee">Technical Committee</button>
-        <button type="button" class="pill hidden" id="participantsPill" data-action="category" data-value="Participant">Participants</button>
+        <button type="button" class="pill" id="participantsPill" data-action="tab" data-value="attendees">Attendees</button>
         <button type="button" class="pill" data-action="tab" data-value="venues">Venues & Info</button>
       </div>
 
@@ -71,7 +71,9 @@
         <div class="filter-tabs" id="filterTabs">
           <button type="button" class="tab-btn active" data-tab="all">All</button>
           <button type="button" class="tab-btn" data-tab="schedule">Schedule</button>
-          <button type="button" class="tab-btn" data-tab="people">People</button>
+          <button type="button" class="tab-btn" data-tab="speakers">Speakers</button>
+          <button type="button" class="tab-btn" data-tab="organizers">Organizing Committee</button>
+          <button type="button" class="tab-btn" data-tab="attendees">Attendees</button>
           <button type="button" class="tab-btn" data-tab="groups">Volunteer Groups</button>
           <button type="button" class="tab-btn" data-tab="venues">Venues</button>
         </div>

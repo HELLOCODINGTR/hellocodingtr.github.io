@@ -902,7 +902,7 @@ def write_master_workbook(
     )
 
     add_sheet(
-        "Participants",
+        "Attendees",
         [
             "name", "paper_id", "paper_title", "presentation_type",
             "department_or_affiliation", "institute", "phone", "email",

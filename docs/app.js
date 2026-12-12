@@ -366,6 +366,36 @@
     ].join(" ");
   }
 
+  function isOrganizer(p) {
+    return (p.all_categories || []).some((c) => ORGANIZING_CATS.includes(c));
+  }
+
+  function organizerRank(p) {
+    for (let i = 0; i < ORGANIZING_CATS.length; i++) {
+      if ((p.all_categories || []).includes(ORGANIZING_CATS[i])) return i;
+    }
+    return 999;
+  }
+
+  function isSpeaker(p) {
+    const cats = p.all_categories || [];
+    return cats.includes("Speaker") || cats.includes("Chief Guest");
+  }
+
+  function isAttendee(p) {
+    const cats = p.all_categories || [];
+    return cats.includes("Attendee") || cats.includes("Participant");
+  }
+
+  function isTechnicalCommittee(p) {
+    return (p.all_categories || []).includes("Technical Committee");
+  }
+
+  function isVolunteer(p) {
+    const cats = p.all_categories || [];
+    return cats.includes("Volunteer") || cats.includes("Volunteer Leadership");
+  }
+
   function categoryBadgeClass(cat) {
     const c = (cat || "").toLowerCase();
     if (c.includes("chief") || c.includes("convener") || c.includes("secretary") || c.includes("treasurer")) {
@@ -373,7 +403,7 @@
     }
     if (c.includes("speaker")) return "cat-speaker";
     if (c.includes("volunteer")) return "cat-vol";
-    if (c.includes("participant")) return "cat-part";
+    if (c.includes("participant") || c.includes("attendee")) return "cat-part";
     return "";
   }
 
@@ -399,16 +429,12 @@
 
   function updateSyncStatus() {
     const ts = state.data && state.data.generated_at ? state.data.generated_at.slice(0, 16).replace("T", " ") : "";
-    const count = state.data ? `${state.data.people.length} people | ${state.data.schedule.length} sessions` : "";
+    const count = state.data ? `${state.data.people.length} records | ${state.data.schedule.length} sessions` : "";
     els.syncStatus.textContent = `${state.syncLabel} (${count})${ts ? " | " + ts : ""}`;
 
-    const hasParticipants = Boolean(
-      state.data &&
-      Array.isArray(state.data.people) &&
-      state.data.people.some((p) => (p.all_categories || []).includes("Participant"))
-    );
-    if (els.participantsPill) {
-      els.participantsPill.classList.toggle("hidden", !hasParticipants);
+    if (els.participantsPill && state.data && Array.isArray(state.data.people)) {
+      const attendeesCount = state.data.people.filter(isAttendee).length;
+      els.participantsPill.textContent = attendeesCount > 0 ? `Attendees (${attendeesCount})` : "Attendees";
     }
   }
 
@@ -527,15 +553,7 @@
         venues = [];
       } else if (f.type === "category") {
         if (f.value === "OrganizingCommittee") {
-          const rankOf = (p) => {
-            for (let i = 0; i < ORGANIZING_CATS.length; i++) {
-              if ((p.all_categories || []).includes(ORGANIZING_CATS[i])) return i;
-            }
-            return 999;
-          };
-          people = people
-            .filter((p) => rankOf(p) < 999)
-            .sort((a, b) => rankOf(a) - rankOf(b));
+          people = people.filter(isOrganizer).sort((a, b) => organizerRank(a) - organizerRank(b));
         } else {
           people = people.filter((p) => (p.all_categories || []).includes(f.value));
         }
@@ -730,15 +748,93 @@
 
     const res = getFilteredResults();
     const tab = state.activeTab;
+    const f = state.activeFilter;
+
+    if (tab === "speakers") {
+      const list = res.people
+        .filter(isSpeaker)
+        .sort((a, b) => {
+          const aChief = (a.all_categories || []).includes("Chief Guest") ? 0 : 1;
+          const bChief = (b.all_categories || []).includes("Chief Guest") ? 0 : 1;
+          return aChief - bChief;
+        });
+      els.resultMeta.textContent = `${list.length} speaker(s)`;
+      els.resultsContainer.innerHTML = list.length
+        ? `<div class="section-heading">Speakers & Chief Guest (${list.length})</div><div class="cards-grid">${list.map(renderPersonCard).join("")}</div>`
+        : `<div class="empty-state">No speakers match your current filter.</div>`;
+      return;
+    }
+
+    if (tab === "organizers") {
+      const list = res.people.filter(isOrganizer).sort((a, b) => organizerRank(a) - organizerRank(b));
+      els.resultMeta.textContent = `${list.length} organizer(s)`;
+      els.resultsContainer.innerHTML = list.length
+        ? `<div class="section-heading">Organizing Committee (${list.length})</div><div class="cards-grid">${list.map(renderPersonCard).join("")}</div>`
+        : `<div class="empty-state">No organizing committee members match your current filter.</div>`;
+      return;
+    }
+
+    if (tab === "attendees") {
+      const list = res.people.filter(isAttendee);
+      els.resultMeta.textContent = `${list.length} attendee(s)`;
+      els.resultsContainer.innerHTML = list.length
+        ? `<div class="section-heading">Attendees & Presenters (${list.length})</div><div class="cards-grid">${list.map(renderPersonCard).join("")}</div>`
+        : `<div class="empty-state">No attendees uploaded yet. Add rows to the <strong>Attendees</strong> (or <strong>Participants</strong>) tab in the Master Google Sheet and tap <strong>Sync</strong>.</div>`;
+      return;
+    }
 
     const showSchedule = (tab === "all" || tab === "schedule") && res.schedule.length > 0;
-    const showPeople = (tab === "all" || tab === "people") && res.people.length > 0;
     const showGroups = (tab === "all" || tab === "groups") && res.groups.length > 0;
     const showVenues = (tab === "all" || tab === "venues") && res.venues.length > 0;
+    const showPeople = tab === "all" && res.people.length > 0;
+
+    let peopleHtml = "";
+    let peopleCount = 0;
+    if (showPeople) {
+      if (f && f.type === "category") {
+        const titleMap = {
+          "Technical Committee": "Technical Committee",
+          "Speaker": "Speakers & Chief Guest",
+          "OrganizingCommittee": "Organizing Committee",
+          "Participant": "Attendees",
+          "Attendee": "Attendees"
+        };
+        const title = titleMap[f.value] || f.value;
+        peopleCount = res.people.length;
+        peopleHtml = `<div class="section-heading">${esc(title)} (${peopleCount})</div><div class="cards-grid">${res.people.map(renderPersonCard).join("")}</div>`;
+      } else {
+        const speakers = [];
+        const organizers = [];
+        const attendees = [];
+        const techComm = [];
+        const volunteers = [];
+        res.people.forEach((p) => {
+          if (isSpeaker(p)) speakers.push(p);
+          else if (isOrganizer(p)) organizers.push(p);
+          else if (isAttendee(p)) attendees.push(p);
+          else if (isTechnicalCommittee(p)) techComm.push(p);
+          else if (isVolunteer(p)) volunteers.push(p);
+          else attendees.push(p);
+        });
+        const buckets = [
+          ["Speakers & Chief Guest", speakers],
+          ["Organizing Committee", organizers],
+          ["Attendees", attendees],
+          ["Technical Committee", techComm],
+          ["Volunteers", volunteers]
+        ];
+        buckets.forEach(([heading, items]) => {
+          if (items.length > 0) {
+            peopleCount += items.length;
+            peopleHtml += `<div class="section-heading">${heading} (${items.length})</div><div class="cards-grid">${items.map(renderPersonCard).join("")}</div>`;
+          }
+        });
+      }
+    }
 
     const totalShown =
       (showSchedule ? res.schedule.length : 0) +
-      (showPeople ? res.people.length : 0) +
+      peopleCount +
       (showGroups ? res.groups.length : 0) +
       (showVenues ? res.venues.length : 0);
 
@@ -757,8 +853,8 @@
     if (showSchedule) {
       html += renderScheduleSection(res.schedule);
     }
-    if (showPeople) {
-      html += `<div class="section-heading">People (${res.people.length})</div><div class="cards-grid">${res.people.map(renderPersonCard).join("")}</div>`;
+    if (peopleHtml) {
+      html += peopleHtml;
     }
     if (showGroups) {
       html += `<div class="section-heading">Volunteer Groups (${res.groups.length})</div><div class="cards-grid">${res.groups.map(renderGroupCard).join("")}</div>`;

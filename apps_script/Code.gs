@@ -124,7 +124,7 @@ function buildDirectoryPayload_(includeOps) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var config = readConfigMap_(ss.getSheetByName("Config"));
   var people = readObjects_(ss.getSheetByName("People"));
-  var participantRows = readObjects_(ss.getSheetByName("Participants"));
+  var participantRows = readObjects_(ss.getSheetByName("Attendees") || ss.getSheetByName("Participants"));
   var schedule = readObjects_(ss.getSheetByName("Schedule"));
   var groups = readObjects_(ss.getSheetByName("Volunteer_Groups"));
   var venues = readObjects_(ss.getSheetByName("Venues_Info"));
@@ -516,7 +516,7 @@ function mergeParticipants_(basePeople, participantRows) {
     var pk = canonicalName_(name);
     var paperId = str_(row.paper_id);
     var paperTitle = str_(row.paper_title);
-    var pType = str_(row.presentation_type) || "Participant";
+    var pType = str_(row.presentation_type) || "Attendee";
     var dept = normalizeDept_(str_(row.department_or_affiliation));
     var inst = str_(row.institute);
     var phone = cleanPhone_(row.phone);
@@ -535,8 +535,8 @@ function mergeParticipants_(basePeople, participantRows) {
       peopleByKey[pk] = {
         person_id: "P" + String(orderedKeys.length).padStart(3, "0"),
         name: name,
-        primary_category: "Participant",
-        all_categories: ["Participant"],
+        primary_category: "Attendee",
+        all_categories: ["Attendee"],
         roles: [roleLabel],
         groups: [],
         department_or_affiliation: dept,
@@ -554,7 +554,7 @@ function mergeParticipants_(basePeople, participantRows) {
       };
     } else {
       var existing = peopleByKey[pk];
-      if (existing.all_categories.indexOf("Participant") === -1) existing.all_categories.push("Participant");
+      if (existing.all_categories.indexOf("Attendee") === -1) existing.all_categories.push("Attendee");
       if (existing.roles.indexOf(roleLabel) === -1) existing.roles.push(roleLabel);
       if (paperId && !existing.paper_id) existing.paper_id = paperId;
       if (photo && !existing.photo_url) existing.photo_url = photo;
