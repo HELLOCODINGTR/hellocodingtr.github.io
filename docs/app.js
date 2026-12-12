@@ -1,10 +1,12 @@
 (function () {
   "use strict";
 
-  const CACHE_PUBLIC_KEY = "m3pm_2026_public_cache_v2";
-  const CACHE_OPS_KEY = "m3pm_2026_ops_session_v2";
+  const CACHE_PUBLIC_KEY = "m3pm_2026_public_cache_v3";
+  const CACHE_OPS_KEY = "m3pm_2026_ops_session_v3";
   const CUSTOM_URL_KEY = "m3pm_2026_apps_url_override";
+  const LAST_EMAIL_KEY = "m3pm_2026_last_login_email";
   const ENRICHMENT_URL = "./data/profiles_enrichment.json";
+  const ORGANIZING_CATS = ["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer"];
 
   const SVG = {
     phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -19,6 +21,8 @@
     data: null,
     enrichment: {},
     mode: "public",
+    loggedInEmail: "",
+    deferredInstallPrompt: null,
     query: "",
     activeTab: "all",
     activeFilter: null,
@@ -30,6 +34,9 @@
     clearBtn: document.getElementById("clearBtn"),
     quickPills: document.getElementById("quickPills"),
     participantsPill: document.getElementById("participantsPill"),
+    installAppBtn: document.getElementById("installAppBtn"),
+    installModal: document.getElementById("installModal"),
+    closeInstallBtn: document.getElementById("closeInstallBtn"),
     filterBar: document.getElementById("filterBar"),
     filterTabs: document.getElementById("filterTabs"),
     resultMeta: document.getElementById("resultMeta"),
@@ -39,6 +46,7 @@
     opsBtn: document.getElementById("opsBtn"),
     opsBtnText: document.getElementById("opsBtnText"),
     opsBanner: document.getElementById("opsBanner"),
+    opsBannerText: document.getElementById("opsBannerText"),
     lockOpsBtn: document.getElementById("lockOpsBtn"),
     detailModal: document.getElementById("detailModal"),
     detailEyebrow: document.getElementById("detailEyebrow"),
@@ -47,6 +55,7 @@
     closeDetailBtn: document.getElementById("closeDetailBtn"),
     opsModal: document.getElementById("opsModal"),
     opsForm: document.getElementById("opsForm"),
+    opsEmailInput: document.getElementById("opsEmailInput"),
     opsPinInput: document.getElementById("opsPinInput"),
     appsUrlInput: document.getElementById("appsUrlInput"),
     opsError: document.getElementById("opsError"),
@@ -95,17 +104,48 @@
   }
 
   function applyEnrichment(dataset) {
-    if (!dataset || !Array.isArray(dataset.people)) return dataset;
+    if (!dataset) return dataset;
     const map = state.enrichment || {};
-    dataset.people = dataset.people.map((p) => {
-      const enr = map[canonicalNameKey(p.name)] || {};
-      return {
-        ...p,
-        photo_url: normalizePhotoUrl(p.photo_url || enr.photo_url || ""),
-        linkedin_url: String(p.linkedin_url || enr.linkedin_url || "").trim(),
-        scholar_url: String(p.scholar_url || enr.scholar_url || "").trim()
-      };
-    });
+    if (Array.isArray(dataset.people)) {
+      dataset.people = dataset.people.map((p) => {
+        const enr = map[canonicalNameKey(p.name)] || {};
+        return {
+          ...p,
+          photo_url: normalizePhotoUrl(p.photo_url || enr.photo_url || ""),
+          linkedin_url: String(p.linkedin_url || enr.linkedin_url || "").trim(),
+          scholar_url: String(p.scholar_url || enr.scholar_url || "").trim()
+        };
+      });
+    }
+    if (Array.isArray(dataset.schedule)) {
+      dataset.schedule = dataset.schedule.map((s) => {
+        const titleLower = String(s.session_title || "").toLowerCase();
+        const fmtLower = String(s.format || "").toLowerCase();
+        let linkedGroups = Array.isArray(s.linked_volunteer_groups) ? [...s.linked_volunteer_groups] : [];
+        let tracks = String(s.tracks_summary || "");
+
+        // Keep Inaugural / Plenary / Cultural strictly mapped to the event volunteer teams
+        if (titleLower.includes("inaugur") || titleLower.includes("plenary") || titleLower.includes("cultural") || fmtLower.includes("inaugur")) {
+          linkedGroups = linkedGroups.filter((g) => g !== "Guest Hospitality");
+        }
+
+        // Convert legacy single-paragraph ANSYS Workshop text from live Sheet into 4 clean bullet points
+        if ((titleLower.includes("ansys") || fmtLower.includes("workshop")) && !tracks.includes("\n- ")) {
+          tracks = [
+            "- Morning Lectures: Introduction to Ansys Fluent & Discovery, latest Fluent updates, and MSMD battery modeling.",
+            "- Morning Hands-On Workshops: Geometry creation/repair in Discovery, Mixing Tee single-window workflow, and 1P3S battery cell & pack simulations.",
+            "- Afternoon Sessions: Two-way FSI simulation of a hyper-elastic beam and dynamic meshing (store separation using overset approach).",
+            "- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar, connect@infinipoint.ai)."
+          ].join("\n");
+        }
+
+        return {
+          ...s,
+          linked_volunteer_groups: linkedGroups,
+          tracks_summary: tracks
+        };
+      });
+    }
     return dataset;
   }
 
@@ -337,16 +377,23 @@
     return "";
   }
 
-  function setModeUI(mode) {
+  function setModeUI(mode, email) {
     state.mode = mode;
+    if (email !== undefined) state.loggedInEmail = email;
     if (mode === "ops") {
       els.opsBanner.classList.remove("hidden");
+      if (els.opsBannerText) {
+        els.opsBannerText.textContent = state.loggedInEmail
+          ? `Organizer & Volunteer Mode (${state.loggedInEmail})`
+          : "Organizer & Volunteer Mode Active (Live Contacts Visible)";
+      }
       els.opsBtn.classList.add("ops-unlocked");
-      els.opsBtnText.textContent = "Ops Unlocked";
+      els.opsBtnText.textContent = "Organizer Mode";
     } else {
+      state.loggedInEmail = "";
       els.opsBanner.classList.add("hidden");
       els.opsBtn.classList.remove("ops-unlocked");
-      els.opsBtnText.textContent = "Ops PIN";
+      els.opsBtnText.textContent = "Organizer Login";
     }
   }
 
@@ -384,7 +431,7 @@
         if (parsed && parsed.mode === "ops" && Array.isArray(parsed.people)) {
           state.data = applyEnrichment(parsed);
           state.syncLabel = "Live Ops";
-          setModeUI("ops");
+          setModeUI("ops", parsed.logged_in_email || localStorage.getItem(LAST_EMAIL_KEY) || "");
           updateSyncStatus();
           return;
         }
@@ -479,9 +526,16 @@
         groups = [];
         venues = [];
       } else if (f.type === "category") {
-        if (f.value === "Committees") {
-          const commCats = new Set(["Chief Patron", "Convener", "Co-Convener", "Secretary", "Treasurer", "Technical Committee", "Chief Guest"]);
-          people = people.filter((p) => (p.all_categories || []).some((c) => commCats.has(c)));
+        if (f.value === "OrganizingCommittee") {
+          const rankOf = (p) => {
+            for (let i = 0; i < ORGANIZING_CATS.length; i++) {
+              if ((p.all_categories || []).includes(ORGANIZING_CATS[i])) return i;
+            }
+            return 999;
+          };
+          people = people
+            .filter((p) => rankOf(p) < 999)
+            .sort((a, b) => rankOf(a) - rankOf(b));
         } else {
           people = people.filter((p) => (p.all_categories || []).includes(f.value));
         }
@@ -520,6 +574,20 @@
     return { people, schedule, groups, venues };
   }
 
+  function renderTracksSummary(text, compact) {
+    const raw = String(text || "").trim();
+    if (!raw) return "";
+    const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const bulletLines = lines.filter((l) => l.startsWith("- "));
+    if (bulletLines.length >= 2) {
+      return `<ul class="bullet-list">${bulletLines.map((l) => `<li>${esc(l.slice(2))}</li>`).join("")}</ul>`;
+    }
+    if (compact) {
+      return `<p class="card-snippet">${esc(raw.slice(0, 220))}${raw.length > 220 ? "..." : ""}</p>`;
+    }
+    return `<p style="white-space: pre-line; margin:0;">${esc(raw)}</p>`;
+  }
+
   function renderScheduleCard(s) {
     const papers = (s.paper_ids || []).slice(0, 6);
     const extraCount = Math.max(0, (s.paper_ids || []).length - 6);
@@ -537,7 +605,7 @@
           ${(s.linked_speakers || []).map((sp) => `<span class="badge cat-speaker">${esc(sp)}</span>`).join("")}
           ${(s.linked_volunteer_groups || []).slice(0, 3).map((vg) => `<span class="badge cat-vol">${esc(vg)}</span>`).join("")}
         </div>
-        ${s.tracks_summary && s.tracks_summary !== s.session_title ? `<p class="card-snippet">${esc(s.tracks_summary.slice(0, 220))}${s.tracks_summary.length > 220 ? "..." : ""}</p>` : ""}
+        ${s.tracks_summary && s.tracks_summary !== s.session_title ? renderTracksSummary(s.tracks_summary, true) : ""}
         ${papers.length ? `
           <div class="paper-chips">
             ${papers.map((pid) => `<span class="paper-chip">${esc(pid)}</span>`).join("")}
@@ -711,7 +779,7 @@
           </div>
           ${p.ops_notes ? `<p class="muted-text" style="margin-top:6px;"><strong>Ops Note:</strong> ${esc(p.ops_notes)}</p>` : ""}
         ` : `
-          <p class="muted-text" style="margin-top:8px;">Personal phone numbers and emails are hidden in Public Mode. For general inquiries contact the official helpline (<a href="tel:03222282918">03222-282918</a>), or unlock <strong>Ops PIN</strong> for volunteer coordination.</p>
+          <p class="muted-text" style="margin-top:8px;">Personal phone numbers and emails are hidden in Public Mode. For general inquiries contact the official helpline (<a href="tel:03222282918">03222-282918</a>), or use <strong>Organizer Login</strong> for team coordination.</p>
         `}
       </div>
 
@@ -781,7 +849,7 @@
 
       <div class="detail-block">
         <h4>Tracks & Schedule Details</h4>
-        <p style="white-space: pre-line; margin:0;">${esc(s.tracks_summary)}</p>
+        ${renderTracksSummary(s.tracks_summary, false)}
       </div>
 
       ${(s.paper_ids || []).length ? `
@@ -962,9 +1030,16 @@
     els.opsBtn.addEventListener("click", () => {
       els.opsError.classList.add("hidden");
       els.appsUrlInput.value = getAppsScriptUrl();
+      if (els.opsEmailInput) {
+        els.opsEmailInput.value = localStorage.getItem(LAST_EMAIL_KEY) || "";
+      }
       els.opsPinInput.value = "";
       els.opsModal.classList.remove("hidden");
-      els.opsPinInput.focus();
+      if (els.opsEmailInput && !els.opsEmailInput.value) {
+        els.opsEmailInput.focus();
+      } else {
+        els.opsPinInput.focus();
+      }
     });
 
     els.closeOpsBtn.addEventListener("click", () => els.opsModal.classList.add("hidden"));
@@ -974,7 +1049,7 @@
 
     els.lockOpsBtn.addEventListener("click", async () => {
       sessionStorage.removeItem(CACHE_OPS_KEY);
-      setModeUI("public");
+      setModeUI("public", "");
       await syncPublicData();
       render();
     });
@@ -992,41 +1067,88 @@
         els.opsError.classList.remove("hidden");
         return;
       }
+      const email = els.opsEmailInput ? els.opsEmailInput.value.trim().toLowerCase() : "";
       const pin = els.opsPinInput.value.trim();
-      if (!pin) return;
+      if (!email || !pin) return;
 
       els.opsSubmitBtn.disabled = true;
-      els.opsSubmitBtn.textContent = "Verifying...";
+      els.opsSubmitBtn.textContent = "Signing in...";
       try {
         const res = await fetch(appsUrl, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ mode: "ops", pin })
+          body: JSON.stringify({ mode: "ops", email, pin })
         });
         const json = await res.json();
         if (!json.ok || json.mode !== "ops") {
-          throw new Error(json.message || json.error || "Invalid PIN");
+          throw new Error(json.message || json.error || "Invalid login credentials");
         }
+        localStorage.setItem(LAST_EMAIL_KEY, email);
+        json.logged_in_email = json.logged_in_email || email;
         state.data = applyEnrichment(json);
         state.syncLabel = "Live Ops";
         sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
-        setModeUI("ops");
+        setModeUI("ops", json.logged_in_email);
         updateSyncStatus();
         els.opsModal.classList.add("hidden");
         render();
       } catch (err) {
-        els.opsError.textContent = err.message || "Unable to verify Ops PIN.";
+        els.opsError.textContent = err.message || "Unable to sign in.";
         els.opsError.classList.remove("hidden");
       } finally {
         els.opsSubmitBtn.disabled = false;
-        els.opsSubmitBtn.textContent = "Unlock Ops Mode";
+        els.opsSubmitBtn.textContent = "Sign In";
       }
     });
+
+    // Install App prompt (native Android/Desktop prompt when available, clear modal fallback for iOS Safari)
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (isStandalone && els.installAppBtn) {
+      els.installAppBtn.classList.add("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      if (els.installAppBtn && !isStandalone) {
+        els.installAppBtn.classList.remove("hidden");
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      state.deferredInstallPrompt = null;
+      if (els.installAppBtn) els.installAppBtn.classList.add("hidden");
+      if (els.installModal) els.installModal.classList.add("hidden");
+    });
+
+    if (els.installAppBtn) {
+      els.installAppBtn.addEventListener("click", async () => {
+        if (state.deferredInstallPrompt) {
+          state.deferredInstallPrompt.prompt();
+          try {
+            await state.deferredInstallPrompt.userChoice;
+          } catch (_) {}
+          state.deferredInstallPrompt = null;
+        } else if (els.installModal) {
+          els.installModal.classList.remove("hidden");
+        }
+      });
+    }
+
+    if (els.closeInstallBtn) {
+      els.closeInstallBtn.addEventListener("click", () => els.installModal.classList.add("hidden"));
+    }
+    if (els.installModal) {
+      els.installModal.addEventListener("click", (e) => {
+        if (e.target === els.installModal) els.installModal.classList.add("hidden");
+      });
+    }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         els.detailModal.classList.add("hidden");
         els.opsModal.classList.add("hidden");
+        if (els.installModal) els.installModal.classList.add("hidden");
       }
     });
   }

@@ -1,6 +1,6 @@
 {
   "mode": "public",
-  "generated_at": "2026-12-12T02:41:04Z",
+  "generated_at": "2026-12-12T03:22:19Z",
   "conference": {
     "name": "M3PM 2026",
     "full_title": "Platinum Jubilee International Conference on Multiphysics, Multifunctional and Multiscale Phenomena in Mechanics",
@@ -1702,14 +1702,12 @@
         "Volunteer"
       ],
       "roles": [
-        "Guest Hospitality (Co-Volunteer)",
-        "Session (Keynote + Paper) (Maitreyi) (Main Volunteer)"
+        "Guest Hospitality (Co-Volunteer)"
       ],
       "groups": [
-        "Guest Hospitality",
-        "Session (Keynote + Paper) (Maitreyi)"
+        "Guest Hospitality"
       ],
-      "department_or_affiliation": "Mechanical Engineering; Aerospace Engineering",
+      "department_or_affiliation": "Mechanical Engineering",
       "institute": "IIT Kharagpur",
       "photo_url": "",
       "linkedin_url": "",
@@ -1824,6 +1822,27 @@
     },
     {
       "person_id": "P093",
+      "name": "Vikash Kumar",
+      "primary_category": "Volunteer",
+      "all_categories": [
+        "Volunteer"
+      ],
+      "roles": [
+        "Session (Keynote + Paper) (Maitreyi) (Main Volunteer)"
+      ],
+      "groups": [
+        "Session (Keynote + Paper) (Maitreyi)"
+      ],
+      "department_or_affiliation": "Aerospace Engineering",
+      "institute": "IIT Kharagpur",
+      "photo_url": "",
+      "linkedin_url": "",
+      "scholar_url": "",
+      "paper_id": "",
+      "public_notes": ""
+    },
+    {
+      "person_id": "P094",
       "name": "Avik Saha",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -1844,7 +1863,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P094",
+      "person_id": "P095",
       "name": "Md Faisal Shahab",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -1865,7 +1884,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P095",
+      "person_id": "P096",
       "name": "Samrat",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -1886,7 +1905,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P096",
+      "person_id": "P097",
       "name": "Shivji Prasad Yadav",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -1907,7 +1926,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P097",
+      "person_id": "P098",
       "name": "Shankar Pandit",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -1928,7 +1947,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P098",
+      "person_id": "P099",
       "name": "Pranay Katke",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -1949,7 +1968,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P099",
+      "person_id": "P100",
       "name": "Saptarshi Das",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -1970,7 +1989,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P100",
+      "person_id": "P101",
       "name": "Siddharth Sharma",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -1991,7 +2010,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P101",
+      "person_id": "P102",
       "name": "Sahin Reja",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -2012,7 +2031,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P102",
+      "person_id": "P103",
       "name": "Souvik Guha",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -2033,7 +2052,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P103",
+      "person_id": "P104",
       "name": "Abhilash HN",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -2054,7 +2073,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P104",
+      "person_id": "P105",
       "name": "Prosanjit Das",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -2075,7 +2094,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P105",
+      "person_id": "P106",
       "name": "Boni Raghuram Naidu",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -2096,7 +2115,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P106",
+      "person_id": "P107",
       "name": "Abdulrehaman Asif Bagwan",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -2117,7 +2136,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P107",
+      "person_id": "P108",
       "name": "Tarun Teja Yadav",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -2138,7 +2157,7 @@
       "public_notes": ""
     },
     {
-      "person_id": "P108",
+      "person_id": "P109",
       "name": "Ravi Prakash Prajapati",
       "primary_category": "Volunteer",
       "all_categories": [
@@ -2169,7 +2188,7 @@
       "end_time": "17:00",
       "format": "Pre-Conference Workshop",
       "session_title": "Pre-Conference Workshop on ANSYS Fluent Multiphysics Modeling",
-      "tracks_summary": "Morning Session: Lecture 01: Introduction to Fluent and Discovery | Lecture 02: Latest Updates on Ansys Fluent | Workshop 01: Creating and Repairing Geometry in Discovery | Workshop 02: Fluent Single Window Workflow: Mixing Tee | Lecture 03: Battery Modeling | Workshop 03.1: Simulating a Single Battery Cell Using the MSMD Battery Model | Workshop 03.2: Simulating a 1P3S Battery Pack Using the Battery Model\nAfternoon Session: Lecture 04: Two-Way FSI Simulation | Workshop 04: FSI Simulation of a Hyper-Elastic Beam | Lecture 05: Dynamic Meshing | Workshop 05: Store Separation Using Overset Approach | Workshop Agenda ADVANCED",
+      "tracks_summary": "- Morning Lectures: Introduction to Ansys Fluent & Discovery, latest Fluent updates, and MSMD battery modeling.\n- Morning Hands-On Workshops: Geometry creation/repair in Discovery, Mixing Tee single-window workflow, and 1P3S battery cell & pack simulations.\n- Afternoon Sessions: Two-way FSI simulation of a hyper-elastic beam and dynamic meshing (store separation using overset approach).\n- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar, connect@infinipoint.ai).",
       "paper_ids": [],
       "venue_code": "Workshop Venue",
       "venue_full": "Pre-Conference Workshop Venue (IIT Kharagpur)",
@@ -2202,8 +2221,7 @@
       ],
       "linked_volunteer_groups": [
         "Inauguration + Plenary + Cultural (Male)",
-        "Inauguration + Plenary + Cultural (Female)",
-        "Guest Hospitality"
+        "Inauguration + Plenary + Cultural (Female)"
       ],
       "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
     },
@@ -2303,8 +2321,7 @@
       "linked_speakers": [],
       "linked_volunteer_groups": [
         "Inauguration + Plenary + Cultural (Male)",
-        "Inauguration + Plenary + Cultural (Female)",
-        "Guest Hospitality"
+        "Inauguration + Plenary + Cultural (Female)"
       ],
       "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."
     },
@@ -2434,7 +2451,6 @@
       "linked_volunteer_groups": [
         "Inauguration + Plenary + Cultural (Male)",
         "Inauguration + Plenary + Cultural (Female)",
-        "Guest Hospitality",
         "Food"
       ],
       "public_notes": "Tentative schedule from mmmpm2026.in; check updates at Registration Desk."

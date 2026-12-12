@@ -16,14 +16,22 @@
   <div class="app-shell">
     <header class="search-header" id="searchHeader">
       <div class="brand-row" id="brandRow">
-        <div class="brand-badge">M3PM 2026</div>
+        <div class="brand-top-actions">
+          <div class="brand-badge">M3PM 2026</div>
+          <button type="button" class="install-chip" id="installAppBtn" title="Install M3PM 2026 App on your device">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Install App</span>
+          </button>
+        </div>
         <h1 class="brand-title">Conference Directory & Schedule</h1>
         <p class="brand-sub">IIT Kharagpur | 17 to 20 December 2026</p>
       </div>
 
       <div class="ops-banner hidden" id="opsBanner">
-        <span>Volunteer Ops Mode Unlocked (Live Contacts Visible)</span>
-        <button type="button" class="link-btn" id="lockOpsBtn">Lock</button>
+        <span id="opsBannerText">Organizer & Volunteer Mode Active (Live Contacts Visible)</span>
+        <button type="button" class="link-btn" id="lockOpsBtn">Sign Out</button>
       </div>
 
       <div class="search-bar-wrap">
@@ -53,7 +61,8 @@
         <button type="button" class="pill" data-action="day" data-value="day4">Day 4 (Dec 20)</button>
         <button type="button" class="pill" data-action="tab" data-value="groups">Volunteers</button>
         <button type="button" class="pill" data-action="category" data-value="Speaker">Speakers</button>
-        <button type="button" class="pill" data-action="category" data-value="Committees">Committees</button>
+        <button type="button" class="pill" data-action="category" data-value="OrganizingCommittee">Organizing Committee</button>
+        <button type="button" class="pill" data-action="category" data-value="Technical Committee">Technical Committee</button>
         <button type="button" class="pill hidden" id="participantsPill" data-action="category" data-value="Participant">Participants</button>
         <button type="button" class="pill" data-action="tab" data-value="venues">Venues & Info</button>
       </div>
@@ -84,11 +93,11 @@
       <div class="footer-controls">
         <span class="sync-status" id="syncStatus">Loading...</span>
         <button type="button" class="tool-btn" id="refreshBtn" title="Sync latest data">Sync</button>
-        <button type="button" class="tool-btn ops-btn" id="opsBtn" title="Unlock volunteer phone numbers">
+        <button type="button" class="tool-btn ops-btn" id="opsBtn" title="Organizer and volunteer sign-in for live contact details">
           <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
             <path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z" fill="none" stroke="currentColor" stroke-width="2"/>
           </svg>
-          <span id="opsBtnText">Ops PIN</span>
+          <span id="opsBtnText">Organizer Login</span>
         </button>
       </div>
     </footer>
@@ -112,15 +121,15 @@
     </div>
   </div>
 
-  <!-- Volunteer Ops PIN Modal -->
+  <!-- Organizer & Volunteer Login Modal -->
   <div class="modal-backdrop hidden" id="opsModal" role="dialog" aria-modal="true" aria-labelledby="opsModalTitle">
     <div class="modal-card modal-compact">
       <div class="modal-head">
         <div>
-          <div class="modal-eyebrow">Volunteer Operations Access</div>
-          <h2 class="modal-title" id="opsModalTitle">Unlock Live Contacts</h2>
+          <div class="modal-eyebrow">Organizers & Volunteers</div>
+          <h2 class="modal-title" id="opsModalTitle">Organizer Login</h2>
         </div>
-        <button type="button" class="icon-btn" id="closeOpsBtn" aria-label="Close Ops PIN dialog">
+        <button type="button" class="icon-btn" id="closeOpsBtn" aria-label="Close Organizer Login dialog">
           <svg viewBox="0 0 24 24" width="20" height="20">
             <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
@@ -128,11 +137,14 @@
       </div>
       <div class="modal-body">
         <p class="muted-text" id="opsModalDesc">
-          Public mode excludes personal phone numbers and emails. Enter the team Ops PIN to fetch live phone, WhatsApp, and roll IDs from the Master Google Sheet.
+          Public mode hides personal phone numbers and emails. Organizers and volunteers can sign in with their email and the common team password to view live phone, WhatsApp, and email actions.
         </p>
         <form id="opsForm" class="ops-form">
-          <label class="field-label" for="opsPinInput">Ops PIN</label>
-          <input id="opsPinInput" type="password" inputmode="text" autocomplete="off" placeholder="Enter Volunteer Ops PIN" required>
+          <label class="field-label" for="opsEmailInput">Email Address</label>
+          <input id="opsEmailInput" type="email" autocomplete="email" placeholder="organizer.or.volunteer@gmail.com" required>
+
+          <label class="field-label" for="opsPinInput">Common Password</label>
+          <input id="opsPinInput" type="password" inputmode="text" autocomplete="current-password" placeholder="Enter common team password" required>
 
           <details class="advanced-box">
             <summary>Backend Endpoint (Optional Override)</summary>
@@ -142,9 +154,36 @@
 
           <div class="form-error hidden" id="opsError"></div>
           <div class="modal-actions">
-            <button type="submit" class="primary-btn" id="opsSubmitBtn">Unlock Ops Mode</button>
+            <button type="submit" class="primary-btn" id="opsSubmitBtn">Sign In</button>
           </div>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install App Fallback Guide Modal -->
+  <div class="modal-backdrop hidden" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-card modal-compact">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow">Add to Home Screen</div>
+          <h2 class="modal-title" id="installModalTitle">Install M3PM 2026 App</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeInstallBtn" aria-label="Close install instructions">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text" id="installModalHint">
+          Pin this directory to your home screen for one-tap access and offline schedule search during the conference:
+        </p>
+        <ul class="bullet-list" style="margin-bottom: 12px;">
+          <li><strong>Android (Chrome / Edge):</strong> Tap the browser menu (three dots at top-right) and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+          <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> button at the bottom bar and select <strong>Add to Home Screen</strong>.</li>
+          <li><strong>Desktop (Chrome / Edge):</strong> Click the install icon in the address bar or browser menu -> <strong>Install M3PM 2026</strong>.</li>
+        </ul>
       </div>
     </div>
   </div>

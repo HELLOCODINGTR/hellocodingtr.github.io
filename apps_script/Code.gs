@@ -34,27 +34,84 @@ function doPost(e) {
     return jsonResponse_(buildDirectoryPayload_(false));
   }
 
-  var expectedPin = PropertiesService.getScriptProperties().getProperty("VOLUNTEER_OPS_PIN");
+  var props = PropertiesService.getScriptProperties();
+  var expectedPin = props.getProperty("TEAM_LOGIN_PASSWORD") || props.getProperty("VOLUNTEER_OPS_PIN");
   if (!expectedPin || expectedPin === "CHANGE_ME_PIN") {
     return jsonResponse_({
       ok: false,
       error: "OPS_PIN_NOT_CONFIGURED",
-      message: "Set VOLUNTEER_OPS_PIN in Apps Script Project Settings before unlocking Ops Mode."
+      message: "Set VOLUNTEER_OPS_PIN or TEAM_LOGIN_PASSWORD in Apps Script Project Settings before signing in."
     });
   }
 
-  var providedPin = String(body.pin || "").trim();
+  var providedEmail = str_(body.email).toLowerCase();
+  if (providedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(providedEmail)) {
+    return jsonResponse_({
+      ok: false,
+      error: "INVALID_EMAIL",
+      message: "Please enter a valid organizer or volunteer email address."
+    });
+  }
+
+  var providedPin = String(body.pin || body.password || "").trim();
   if (!providedPin || providedPin !== String(expectedPin).trim()) {
     return jsonResponse_({
       ok: false,
       error: "INVALID_PIN",
-      message: "Incorrect Volunteer Ops PIN."
+      message: "Incorrect password. Please check the common team password."
     });
+  }
+
+  var strictAllowlist = String(props.getProperty("STRICT_EMAIL_ALLOWLIST") || "").toLowerCase() === "true";
+  if (strictAllowlist) {
+    if (!providedEmail || !isAuthorizedEmail_(providedEmail)) {
+      return jsonResponse_({
+        ok: false,
+        error: "EMAIL_NOT_AUTHORIZED",
+        message: "This email is not on the authorized organizer or volunteer list."
+      });
+    }
+  }
+
+  if (providedEmail) {
+    logTeamAccess_(providedEmail);
   }
 
   var payload = buildDirectoryPayload_(true);
   payload.ok = true;
+  payload.logged_in_email = providedEmail;
   return jsonResponse_(payload);
+}
+
+function isAuthorizedEmail_(email) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var people = readObjects_(ss.getSheetByName("People"));
+  var i;
+  for (i = 0; i < people.length; i++) {
+    if (cleanEmail_(people[i].email).toLowerCase() === email) return true;
+  }
+  var mirrorRows = readMirrorRows_(ss.getSheetByName("Volunteer_Live_Mirror"));
+  for (i = 0; i < mirrorRows.length; i++) {
+    if (cleanEmail_(mirrorRows[i][6]).toLowerCase() === email) return true;
+  }
+  var config = readConfigMap_(ss.getSheetByName("Config"));
+  if (config.authorized_emails) {
+    var list = splitComma_(config.authorized_emails.toLowerCase());
+    if (list.indexOf(email) !== -1) return true;
+  }
+  return false;
+}
+
+function logTeamAccess_(email) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName("Access_Log");
+    if (!sheet) {
+      sheet = ss.insertSheet("Access_Log");
+      sheet.appendRow(["timestamp_utc", "email"]);
+    }
+    sheet.appendRow([new Date().toISOString(), email]);
+  } catch (err) {}
 }
 
 function jsonResponse_(obj) {
@@ -286,6 +343,8 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
     var dept = normalizeDept_(str_(r[4]));
     var phone = cleanPhone_(r[5]);
     var email = cleanEmail_(r[6]);
+    var photoRaw = str_(r[7]);
+    if (photoRaw.toLowerCase().indexOf("http") !== 0) photoRaw = "";
 
     if (!liveGroups[task]) {
       var existingMeta = groupMetaByName[task] || {};
@@ -316,6 +375,14 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
     for (var j = 0; j < names.length; j++) {
       var nm = names[j];
       var k = canonicalName_(nm);
+      if (peopleByKey[k]) {
+        var existingRec = peopleByKey[k];
+        var phoneConflict = Boolean(names.length === 1 && phone && existingRec.phone && phone !== existingRec.phone);
+        var rollConflict = Boolean(names.length === 1 && rollId && existingRec.roll_id && rollId.toLowerCase() !== existingRec.roll_id.toLowerCase());
+        if (phoneConflict || rollConflict) {
+          k = k + "::" + (rollId || phone);
+        }
+      }
       if (!peopleByKey[k]) {
         orderedKeys.push(k);
         peopleByKey[k] = {
@@ -331,7 +398,7 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
           whatsapp: "",
           email: names.length === 1 ? email : "",
           roll_id: names.length === 1 ? rollId : "",
-          photo_url: "",
+          photo_url: names.length === 1 ? photoRaw : "",
           linkedin_url: "",
           scholar_url: "",
           paper_id: "",
@@ -349,6 +416,7 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
         if (phone && !rec.phone) rec.phone = phone;
         if (email && !rec.email) rec.email = email;
         if (rollId && !rec.roll_id) rec.roll_id = rollId;
+        if (photoRaw && !rec.photo_url) rec.photo_url = photoRaw;
       }
       if (rec.phone && !rec.whatsapp) {
         rec.whatsapp = rec.phone.length === 10 ? ("91" + rec.phone) : rec.phone;

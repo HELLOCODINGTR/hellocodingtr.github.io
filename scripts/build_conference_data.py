@@ -195,6 +195,14 @@ class PeopleRegistry:
         if not display_name:
             return ""
         key = canonical_name_key(display_name)
+        in_phone = clean_phone(phone)
+        in_roll = clean_space(roll_id)
+        if key in self.records:
+            existing = self.records[key]
+            phone_conflict = bool(in_phone and existing["phone"] and in_phone != existing["phone"])
+            roll_conflict = bool(in_roll and existing["roll_id"] and in_roll.lower() != existing["roll_id"].lower())
+            if phone_conflict or roll_conflict:
+                key = f"{key}::{in_roll or in_phone}"
         if key not in self.records:
             pid = f"P{len(self.order) + 1:03d}"
             self.records[key] = {
@@ -437,7 +445,7 @@ def parse_volunteers(registry: PeopleRegistry) -> tuple[list[dict[str, Any]], se
     raw_emails: set[str] = set()
 
     for row in rows[header_idx + 1 :]:
-        padded = row + [""] * max(0, 7 - len(row))
+        padded = row + [""] * max(0, 8 - len(row))
         task = clean_space(padded[0])
         role = clean_space(padded[1])
         name_cell = clean_space(padded[2])
@@ -445,6 +453,9 @@ def parse_volunteers(registry: PeopleRegistry) -> tuple[list[dict[str, Any]], se
         dept = normalize_department(padded[4])
         phone_raw = clean_space(padded[5])
         email_raw = clean_email(padded[6])
+        photo_raw = clean_space(padded[7])
+        if not photo_raw.lower().startswith("http"):
+            photo_raw = ""
 
         if not task:
             continue
@@ -507,6 +518,7 @@ def parse_volunteers(registry: PeopleRegistry) -> tuple[list[dict[str, Any]], se
                 phone=assigned_phone,
                 email=assigned_email,
                 roll_id=assigned_roll,
+                raw_photo_url=photo_raw if len(split_names) == 1 else "",
                 ops_notes=note,
                 source="Volunteer Google Sheet",
             )
@@ -555,7 +567,6 @@ def infer_volunteer_groups(venue_code: str, session_title: str, fmt: str) -> lis
             [
                 "Inauguration + Plenary + Cultural (Male)",
                 "Inauguration + Plenary + Cultural (Female)",
-                "Guest Hospitality",
             ]
         )
     if "poster" in s:
@@ -652,8 +663,10 @@ def parse_schedule() -> list[dict[str, Any]]:
             "format": "Pre-Conference Workshop",
             "session_title": "Pre-Conference Workshop on ANSYS Fluent Multiphysics Modeling",
             "tracks_summary": (
-                "Morning Session: " + " | ".join(morning_items)
-                + "\nAfternoon Session: " + " | ".join(afternoon_items)
+                "- Morning Lectures: Introduction to Ansys Fluent & Discovery, latest Fluent updates, and MSMD battery modeling.\n"
+                "- Morning Hands-On Workshops: Geometry creation/repair in Discovery, Mixing Tee single-window workflow, and 1P3S battery cell & pack simulations.\n"
+                "- Afternoon Sessions: Two-way FSI simulation of a hyper-elastic beam and dynamic meshing (store separation using overset approach).\n"
+                "- Conducted By: Ansys (part of Synopsys) & infinipoint.ai (Shri. Vivek Kumar, connect@infinipoint.ai)."
             ),
             "paper_ids": [],
             "venue_code": "Workshop Venue",
