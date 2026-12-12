@@ -155,6 +155,7 @@ function buildDirectoryPayload_(includeOps) {
       linkedin_url: str_(p.linkedin_url),
       scholar_url: str_(p.scholar_url),
       paper_id: str_(p.paper_id),
+      registration_status: readRegStatus_(p),
       public_notes: str_(p.public_notes)
     };
     if (includeOps) {
@@ -312,6 +313,7 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
       linkedin_url: str_(p.linkedin_url),
       scholar_url: str_(p.scholar_url),
       paper_id: str_(p.paper_id),
+      registration_status: readRegStatus_(p),
       public_notes: str_(p.public_notes),
       ops_notes: str_(p.ops_notes)
     };
@@ -402,6 +404,7 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
           linkedin_url: "",
           scholar_url: "",
           paper_id: "",
+          registration_status: "",
           public_notes: "",
           ops_notes: ""
         };
@@ -450,6 +453,7 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
       linkedin_url: rec.linkedin_url,
       scholar_url: rec.scholar_url,
       paper_id: rec.paper_id,
+      registration_status: rec.registration_status,
       public_notes: rec.public_notes,
       ops_notes: rec.ops_notes
     };
@@ -503,6 +507,7 @@ function mergeParticipants_(basePeople, participantRows) {
       linkedin_url: str_(p.linkedin_url),
       scholar_url: str_(p.scholar_url),
       paper_id: str_(p.paper_id),
+      registration_status: readRegStatus_(p),
       public_notes: str_(p.public_notes),
       ops_notes: str_(p.ops_notes)
     };
@@ -526,6 +531,7 @@ function mergeParticipants_(basePeople, participantRows) {
     var photo = str_(row.photo_url);
     var pubNote = str_(row.public_notes);
     var opsNote = str_(row.ops_notes);
+    var regStatus = readRegStatus_(row);
 
     var roleLabel = paperId ? (pType + " (" + paperId + ")") : pType;
     var noteCombined = [paperTitle, pubNote].filter(Boolean).join(" | ");
@@ -549,6 +555,7 @@ function mergeParticipants_(basePeople, participantRows) {
         linkedin_url: linkedin,
         scholar_url: scholar,
         paper_id: paperId,
+        registration_status: regStatus,
         public_notes: noteCombined,
         ops_notes: opsNote
       };
@@ -557,6 +564,7 @@ function mergeParticipants_(basePeople, participantRows) {
       if (existing.all_categories.indexOf("Attendee") === -1) existing.all_categories.push("Attendee");
       if (existing.roles.indexOf(roleLabel) === -1) existing.roles.push(roleLabel);
       if (paperId && !existing.paper_id) existing.paper_id = paperId;
+      if (regStatus && !existing.registration_status) existing.registration_status = regStatus;
       if (photo && !existing.photo_url) existing.photo_url = photo;
       if (linkedin && !existing.linkedin_url) existing.linkedin_url = linkedin;
       if (scholar && !existing.scholar_url) existing.scholar_url = scholar;
@@ -590,10 +598,24 @@ function mergeParticipants_(basePeople, participantRows) {
       linkedin_url: rec.linkedin_url,
       scholar_url: rec.scholar_url,
       paper_id: rec.paper_id,
+      registration_status: rec.registration_status,
       public_notes: rec.public_notes,
       ops_notes: rec.ops_notes
     };
   });
+}
+
+function readRegStatus_(row) {
+  if (!row) return "";
+  var raw = str_(row.registration_status || row.registered || row.reg_status).toLowerCase();
+  if (!raw) return "";
+  if (["registered", "yes", "y", "true", "1", "r", "checked in", "paid", "confirmed"].indexOf(raw) !== -1) {
+    return "registered";
+  }
+  if (["unregistered", "not registered", "no", "n", "false", "0", "nr", "unpaid"].indexOf(raw) !== -1) {
+    return "unregistered";
+  }
+  return "";
 }
 
 function str_(v) {

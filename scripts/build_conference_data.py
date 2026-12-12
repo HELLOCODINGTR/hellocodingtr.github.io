@@ -885,7 +885,7 @@ def write_master_workbook(
             "person_id", "name", "primary_category", "all_categories", "roles", "groups",
             "department_or_affiliation", "institute", "phone", "whatsapp", "email",
             "roll_id", "photo_url", "linkedin_url", "scholar_url", "paper_id",
-            "public_notes", "ops_notes", "source",
+            "registration_status", "public_notes", "ops_notes", "source",
         ],
         [
             [
@@ -894,22 +894,22 @@ def write_master_workbook(
                 " | ".join(p["groups"]), p["department_or_affiliation"], p["institute"],
                 p["phone"], p["whatsapp"], p["email"], p["roll_id"],
                 p["photo_url"], p["linkedin_url"], p["scholar_url"], p["paper_id"],
-                p["public_notes"], p["ops_notes"], p["source"],
+                p.get("registration_status", ""), p["public_notes"], p["ops_notes"], p["source"],
             ]
             for p in people
         ],
-        [10, 26, 20, 26, 36, 36, 32, 28, 14, 15, 30, 14, 24, 30, 30, 18, 24, 30, 24],
+        [10, 26, 20, 26, 36, 36, 32, 28, 14, 15, 30, 14, 24, 30, 30, 18, 18, 24, 30, 24],
     )
 
     add_sheet(
         "Attendees",
         [
-            "name", "paper_id", "paper_title", "presentation_type",
+            "name", "paper_id", "paper_title", "presentation_type", "registration_status",
             "department_or_affiliation", "institute", "phone", "email",
             "linkedin_url", "scholar_url", "photo_url", "public_notes", "ops_notes",
         ],
         [],
-        [26, 18, 42, 20, 30, 28, 15, 28, 30, 30, 30, 28, 28],
+        [26, 18, 42, 20, 18, 30, 28, 15, 28, 30, 30, 30, 28, 28],
     )
 
     add_sheet(
@@ -1052,6 +1052,7 @@ def write_public_snapshot(
             "linkedin_url": p["linkedin_url"],
             "scholar_url": p["scholar_url"],
             "paper_id": p["paper_id"],
+            "registration_status": p.get("registration_status", ""),
             "public_notes": p["public_notes"],
         }
         for p in people

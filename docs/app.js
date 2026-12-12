@@ -14,7 +14,9 @@
     mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="9" width="4" height="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
-    scholar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12v5c3 3 9 3 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    scholar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12v5c3 3 9 3 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    checkCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    xCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'
   };
 
   const state = {
@@ -189,6 +191,35 @@
     `;
   }
 
+  function normalizeRegStatus(raw) {
+    const v = String(raw || "").trim().toLowerCase();
+    if (!v) return "pending";
+    if (["registered", "yes", "y", "true", "1", "r", "checked in", "paid", "confirmed"].includes(v)) {
+      return "registered";
+    }
+    if (["unregistered", "not registered", "no", "n", "false", "0", "nr", "unpaid"].includes(v)) {
+      return "unregistered";
+    }
+    return "pending";
+  }
+
+  function renderRegBadge(person, showLabel) {
+    const status = normalizeRegStatus(person.registration_status);
+    if (status === "registered") {
+      return showLabel
+        ? `<span class="reg-pill reg-yes" title="Registered">${SVG.checkCircle}<span>Registered</span></span>`
+        : `<span class="reg-badge reg-yes" title="Registered" aria-label="Registered">${SVG.checkCircle}</span>`;
+    }
+    if (status === "unregistered") {
+      return showLabel
+        ? `<span class="reg-pill reg-no" title="Unregistered">${SVG.xCircle}<span>Unregistered</span></span>`
+        : `<span class="reg-badge reg-no" title="Unregistered" aria-label="Unregistered">${SVG.xCircle}</span>`;
+    }
+    return showLabel
+      ? `<span class="reg-pill reg-pending" title="Registration status not yet updated"><span>R</span><span>Registration Pending</span></span>`
+      : `<span class="reg-badge reg-pending" title="Registration status not yet updated" aria-label="Registration status not yet updated">R</span>`;
+  }
+
   function buildLinkedInLink(person) {
     if (person.linkedin_url) return { url: person.linkedin_url, isDirect: true };
     const q = [person.name, person.institute || person.department_or_affiliation].filter(Boolean).join(" ");
@@ -309,6 +340,7 @@
   }
 
   function personSearchBlob(p) {
+    const regSt = normalizeRegStatus(p.registration_status);
     return [
       p.name,
       p.primary_category,
@@ -318,6 +350,7 @@
       p.department_or_affiliation,
       p.institute,
       p.paper_id || "",
+      regSt === "pending" ? "" : regSt,
       p.public_notes,
       p.phone || "",
       p.email || "",
@@ -687,10 +720,14 @@
               <p class="card-sub">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", "))}</p>
             </div>
           </div>
-          <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
+          <div class="card-top-meta">
+            ${renderRegBadge(p, false)}
+            <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
+          </div>
         </div>
         <div class="card-footer-row">
           <div class="badge-row" style="margin-top:0;">
+            ${renderRegBadge(p, true)}
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
             ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}
           </div>
@@ -900,6 +937,7 @@
         <div>
           <p style="margin:0 0 6px;">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", ") || "M3PM 2026 Team")}</p>
           <div class="badge-row" style="margin-top:0;">
+            ${renderRegBadge(p, true)}
             ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
             ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}
           </div>
@@ -955,7 +993,10 @@
               <div class="muted-text" style="margin:0;">${esc((person.roles || []).join(" | "))}${person.department_or_affiliation ? " | " + esc(person.department_or_affiliation) : ""}</div>
             </div>
           </div>
-          ${renderActionIcons(person)}
+          <div class="card-top-meta">
+            ${renderRegBadge(person, false)}
+            ${renderActionIcons(person)}
+          </div>
         </div>
       </div>
     `;
