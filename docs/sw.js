@@ -1,4 +1,4 @@
-const CACHE_NAME = "m3pm-2026-v7";
+const CACHE_NAME = "m3pm-2026-v8";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

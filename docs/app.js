@@ -16,7 +16,22 @@
     linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="9" width="4" height="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
     scholar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12v5c3 3 9 3 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     checkCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    xCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'
+    xCircle: '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    mapPin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+  };
+
+  const DEFAULT_VENUE_MAPS = {
+    V001: [{ label: "Kalidas Auditorium Map", coords: "22.3164, 87.3106", query: "Kalidas Auditorium, IIT Kharagpur" }],
+    V002: [{ label: "Kalidas & Foyer Map", coords: "22.3164, 87.3106", query: "Kalidas Auditorium, IIT Kharagpur" }],
+    V003: [{ label: "Gargi Auditorium Map", coords: "22.3164, 87.3106", query: "Gargi Auditorium, IIT Kharagpur" }],
+    V004: [{ label: "Maitreyi Auditorium Map", coords: "22.3164, 87.3106", query: "Maitreyi Auditorium, IIT Kharagpur" }],
+    V005: [{ label: "Vikramshila (V3/V4) Map", coords: "22.3164, 87.3106", query: "Vikramshila, IIT Kharagpur" }],
+    V006: [
+      { label: "RK Hall Map", query: "Radhakrishnan Hall of Residence, IIT Kharagpur" },
+      { label: "SN/IG Hall Map", coords: "22.318354, 87.307487", query: "22.318354, 87.307487" }
+    ],
+    V007: [{ label: "Hotel Greenland Map", coords: "22.342222, 87.316778", query: "22.342222, 87.316778" }],
+    V008: [{ label: "Wonder Country Club Map", query: "Wonder Country Club & Resort, Kharagpur" }]
   };
 
   const state = {
@@ -760,7 +775,52 @@
     `;
   }
 
+  function googleMapsSearchUrl(q) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(q || "").trim())}`;
+  }
+
+  function getVenueMapLinks(v) {
+    if (!v) return [];
+    const customUrl = String(v.map_url || "").trim();
+    const customCoords = String(v.coordinates || "").trim();
+    const hasCoordPair = /^-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?$/.test(customCoords);
+
+    if (customUrl.toLowerCase().startsWith("http")) {
+      return [{ label: "Open in Google Maps", url: customUrl, coords: customCoords }];
+    }
+    if (hasCoordPair) {
+      const compact = customCoords.replace(/\s+/g, "");
+      return [{ label: "Open in Google Maps", url: googleMapsSearchUrl(compact), coords: customCoords }];
+    }
+    const preset = DEFAULT_VENUE_MAPS[v.item_id];
+    if (preset && preset.length) {
+      return preset.map((item) => ({
+        label: item.label,
+        url: googleMapsSearchUrl(item.coords ? item.coords.replace(/\s+/g, "") : item.query),
+        coords: item.coords || ""
+      }));
+    }
+    const fallbackQuery = [v.title, v.location_or_code, "IIT Kharagpur"].filter(Boolean).join(", ");
+    return [{ label: "Open in Google Maps", url: googleMapsSearchUrl(fallbackQuery), coords: "" }];
+  }
+
+  function getScheduleVenueMapLink(s) {
+    const vStr = `${s.venue_code || ""} ${s.venue_full || ""}`.toLowerCase();
+    if (vStr.includes("kalidas")) return getVenueMapLinks({ item_id: "V002" })[0];
+    if (vStr.includes("gargi") || /\bg\b/.test(vStr)) return getVenueMapLinks({ item_id: "V003" })[0];
+    if (vStr.includes("maitreyi") || /\bm\b/.test(vStr)) return getVenueMapLinks({ item_id: "V004" })[0];
+    if (vStr.includes("v3") || vStr.includes("v4")) return getVenueMapLinks({ item_id: "V005" })[0];
+    return {
+      label: "Venue Map",
+      url: googleMapsSearchUrl(`${s.venue_full || s.venue_code || "IIT Kharagpur"}, IIT Kharagpur`),
+      coords: "22.3164, 87.3106"
+    };
+  }
+
   function renderVenueCard(v) {
+    const links = getVenueMapLinks(v);
+    const primaryLink = links[0];
+    const coordsLabel = primaryLink && primaryLink.coords ? primaryLink.coords : "";
     return `
       <article class="card" data-kind="venue" data-id="${esc(v.item_id)}">
         <div class="card-top">
@@ -768,10 +828,18 @@
             <h3 class="card-title">${esc(v.title)}</h3>
             <p class="card-sub">${esc(v.location_or_code)}</p>
           </div>
-          <span class="badge">${esc(v.category)}</span>
+          <div class="card-top-meta">
+            ${primaryLink ? `
+              <a class="icon-action act-map" href="${esc(primaryLink.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="${esc(primaryLink.label)} (Google Maps)" aria-label="${esc(v.title)} on Google Maps">
+                ${SVG.mapPin}
+              </a>
+            ` : ""}
+            <span class="badge">${esc(v.category)}</span>
+          </div>
         </div>
         <p class="card-snippet">${esc(v.details)}</p>
         ${v.official_contact ? `<p class="card-sub"><strong>Contact:</strong> ${esc(v.official_contact)}</p>` : ""}
+        ${coordsLabel ? `<div class="badge-row"><span class="coord-chip">${esc(coordsLabel)}</span></div>` : ""}
       </article>
     `;
   }
@@ -1020,10 +1088,17 @@
     els.detailEyebrow.textContent = `${s.day_label} (${s.date}) | ${s.start_time}${s.end_time ? " - " + s.end_time : ""}`;
     els.detailTitle.textContent = s.session_title;
 
+    const schedMap = getScheduleVenueMapLink(s);
     els.detailBody.innerHTML = `
       <div class="detail-block">
         <h4>Venue & Format</h4>
         <p style="margin:0;"><strong>${esc(s.venue_full)}</strong> | Format: ${esc(s.format)}</p>
+        <div class="map-links-row">
+          <a class="map-link-pill" href="${esc(schedMap.url)}" target="_blank" rel="noopener">
+            ${SVG.mapPin}
+            <span>${esc(schedMap.label)}</span>
+          </a>
+        </div>
       </div>
 
       <div class="detail-block">
@@ -1090,12 +1165,22 @@
   function openVenueDetail(itemId) {
     const v = (state.data.venues_info || []).find((x) => x.item_id === itemId);
     if (!v) return;
+    const links = getVenueMapLinks(v);
     els.detailEyebrow.textContent = v.category;
     els.detailTitle.textContent = v.title;
     els.detailBody.innerHTML = `
       <div class="detail-block">
-        <h4>Location / Code</h4>
+        <h4>Location / Code & Google Maps</h4>
         <p style="margin:0;">${esc(v.location_or_code)}</p>
+        <div class="map-links-row">
+          ${links.map((lk) => `
+            <a class="map-link-pill" href="${esc(lk.url)}" target="_blank" rel="noopener">
+              ${SVG.mapPin}
+              <span>${esc(lk.label)}</span>
+            </a>
+          `).join("")}
+          ${links[0] && links[0].coords ? `<span class="coord-chip">${esc(links[0].coords)}</span>` : ""}
+        </div>
       </div>
       <div class="detail-block">
         <h4>Details</h4>

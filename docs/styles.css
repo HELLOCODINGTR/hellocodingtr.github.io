@@ -1115,3 +1115,61 @@ body.landing-mode .app-footer {
   border: 1.5px dashed #94a3b8;
   color: #64748b;
 }
+
+/* Google Maps Venue Pins */
+.icon-action.act-map {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.icon-action.act-map:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.map-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.map-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.map-link-pill:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.map-link-pill svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.coord-chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  background: #f1f5f9;
+  color: var(--muted);
+  padding: 3px 8px;
+  border-radius: 6px;
+}

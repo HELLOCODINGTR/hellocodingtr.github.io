@@ -216,6 +216,8 @@ function buildDirectoryPayload_(includeOps) {
       category: str_(v.category),
       title: str_(v.title),
       location_or_code: str_(v.location_or_code),
+      coordinates: str_(v.coordinates),
+      map_url: str_(v.map_url),
       details: str_(v.details),
       official_contact: str_(v.official_contact),
       linked_volunteer_groups: splitPipe_(v.linked_volunteer_groups)

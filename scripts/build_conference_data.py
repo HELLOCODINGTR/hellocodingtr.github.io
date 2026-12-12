@@ -754,6 +754,8 @@ def build_venues_info() -> list[dict[str, Any]]:
             "category": "Conference Helpline",
             "title": "M3PM 2026 Official Secretariat & Helpline",
             "location_or_code": "Kalidas Auditorium, IIT Kharagpur - 721302",
+            "coordinates": "22.3164, 87.3106",
+            "map_url": "https://www.google.com/maps/search/?api=1&query=22.3164,87.3106",
             "details": (
                 "Organized jointly by the Departments of Mechanical Engineering, Aerospace Engineering, "
                 "Civil Engineering, and Ocean Engineering and Naval Architecture, IIT Kharagpur."
@@ -766,6 +768,8 @@ def build_venues_info() -> list[dict[str, Any]]:
             "category": "Venue Hall",
             "title": "Kalidas Auditorium & Foyer",
             "location_or_code": "Kalidas Auditorium / Foyer",
+            "coordinates": "22.3164, 87.3106",
+            "map_url": "https://www.google.com/maps/search/?api=1&query=22.3164,87.3106",
             "details": "Hosts Inaugural Ceremony, Plenary Lecture, Poster Sessions 1 & 2, and Cultural Program & Gala Dinner.",
             "official_contact": "03222-282918",
             "linked_volunteer_groups": [
@@ -780,6 +784,8 @@ def build_venues_info() -> list[dict[str, Any]]:
             "category": "Venue Hall",
             "title": "Gargi Auditorium (G)",
             "location_or_code": "G",
+            "coordinates": "22.3164, 87.3106",
+            "map_url": "https://www.google.com/maps/search/?api=1&query=22.3164,87.3106",
             "details": "Parallel Keynote, Technical & Contributed Sessions, plus Day 4 Valedictory & Closing Ceremony.",
             "official_contact": "03222-282918",
             "linked_volunteer_groups": ["Head of Technical Sessions", "Session (Keynote + Paper) (Gargi)"],
@@ -789,6 +795,8 @@ def build_venues_info() -> list[dict[str, Any]]:
             "category": "Venue Hall",
             "title": "Maitreyi Auditorium (M)",
             "location_or_code": "M",
+            "coordinates": "22.3164, 87.3106",
+            "map_url": "https://www.google.com/maps/search/?api=1&query=22.3164,87.3106",
             "details": "Parallel Keynote, Technical, and Contributed Sessions across Days 1 to 4.",
             "official_contact": "03222-282918",
             "linked_volunteer_groups": ["Head of Technical Sessions", "Session (Keynote + Paper) (Maitreyi)"],
@@ -798,6 +806,8 @@ def build_venues_info() -> list[dict[str, Any]]:
             "category": "Venue Hall",
             "title": "V3 Hall & V4 Hall",
             "location_or_code": "V3 / V4",
+            "coordinates": "22.3164, 87.3106",
+            "map_url": "https://www.google.com/maps/search/?api=1&query=22.3164,87.3106",
             "details": "Parallel Technical and Contributed Sessions across Days 2 to 4.",
             "official_contact": "03222-282918",
             "linked_volunteer_groups": [
@@ -811,6 +821,8 @@ def build_venues_info() -> list[dict[str, Any]]:
             "category": "Student Accommodation",
             "title": "IIT Kharagpur Student Hostels (RK Hall & SN/IG Hall)",
             "location_or_code": "RK Hall (Male) | SN/IG Hall (Female)",
+            "coordinates": "22.318354, 87.307487",
+            "map_url": "",
             "details": "On-campus hostel accommodation arranged on payment basis for registered student participants.",
             "official_contact": "orgsecymech@mech.iitkgp.ac.in",
             "linked_volunteer_groups": [
@@ -823,6 +835,8 @@ def build_venues_info() -> list[dict[str, Any]]:
             "category": "Partner Hotel",
             "title": "Hotel Greenland Towers (Kharagpur)",
             "location_or_code": "Rupnarayanpur Industrial Area, Kharagpur - 721301",
+            "coordinates": "22.342222, 87.316778",
+            "map_url": "https://www.google.com/maps/search/?api=1&query=22.342222,87.316778",
             "details": (
                 "Special M3PM 2026 tariffs (incl. 5% GST): Royal Deluxe Rs. 3,192 (with breakfast) / Rs. 2,993 (without); "
                 "Executive Rs. 4,032 / Rs. 3,780; Four Bed Rs. 4,368 / Rs. 4,095; Executive Suite Rs. 6,720 / Rs. 6,300. "
@@ -836,6 +850,8 @@ def build_venues_info() -> list[dict[str, Any]]:
             "category": "Partner Hotel",
             "title": "Wonder Country Club & Resort (Kharagpur)",
             "location_or_code": "Rusinda, Near Chowrangee, Kharagpur - 721305",
+            "coordinates": "",
+            "map_url": "https://www.google.com/maps/search/?api=1&query=Wonder+Country+Club+%26+Resort,+Kharagpur",
             "details": (
                 "Special M3PM 2026 corporate rates (+5% GST): Double Deluxe EP Rs. 3,200 / CP Rs. 3,500-3,800; "
                 "Super Deluxe EP Rs. 3,600 / CP Rs. 3,800-4,000; Executive EP Rs. 3,800 / CP Rs. 4,000-4,200; "
@@ -955,17 +971,18 @@ def write_master_workbook(
     add_sheet(
         "Venues_Info",
         [
-            "item_id", "category", "title", "location_or_code",
-            "details", "official_contact", "linked_volunteer_groups",
+            "item_id", "category", "title", "location_or_code", "coordinates",
+            "map_url", "details", "official_contact", "linked_volunteer_groups",
         ],
         [
             [
                 v["item_id"], v["category"], v["title"], v["location_or_code"],
+                v.get("coordinates", ""), v.get("map_url", ""),
                 v["details"], v["official_contact"], " | ".join(v["linked_volunteer_groups"]),
             ]
             for v in venues
         ],
-        [10, 22, 36, 30, 56, 40, 38],
+        [10, 22, 36, 30, 22, 42, 56, 40, 38],
     )
 
     ws_mirror = wb.create_sheet(title="Volunteer_Live_Mirror")
