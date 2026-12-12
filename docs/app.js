@@ -588,11 +588,19 @@
     return `<p style="white-space: pre-line; margin:0;">${esc(raw)}</p>`;
   }
 
+  function dayThemeClass(dayKey) {
+    const k = String(dayKey || "").toLowerCase();
+    if (k === "day1" || k === "day2" || k === "day3" || k === "day4") {
+      return `day-theme-${k}`;
+    }
+    return "day-theme-day1";
+  }
+
   function renderScheduleCard(s) {
     const papers = (s.paper_ids || []).slice(0, 6);
     const extraCount = Math.max(0, (s.paper_ids || []).length - 6);
     return `
-      <article class="card" data-kind="schedule" data-id="${esc(s.slot_id)}">
+      <article class="card schedule-card ${dayThemeClass(s.day_key)}" data-kind="schedule" data-id="${esc(s.slot_id)}">
         <div class="card-top">
           <div>
             <h3 class="card-title">${esc(s.session_title)}</h3>
@@ -614,6 +622,40 @@
         ` : ""}
       </article>
     `;
+  }
+
+  function renderScheduleSection(slots) {
+    const dayOrder = ["day1", "day2", "day3", "day4"];
+    const groups = new Map();
+    slots.forEach((s) => {
+      const k = s.day_key || "day1";
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(s);
+    });
+
+    const orderedKeys = [
+      ...dayOrder.filter((k) => groups.has(k)),
+      ...[...groups.keys()].filter((k) => !dayOrder.includes(k))
+    ];
+
+    const blocks = orderedKeys.map((k) => {
+      const daySlots = groups.get(k);
+      const first = daySlots[0];
+      const theme = dayThemeClass(k);
+      return `
+        <section class="day-group ${theme}">
+          <div class="day-divider">
+            <span class="day-divider-pill">${esc(first.day_label || k)}</span>
+            <span class="day-divider-date">${esc(first.date || "")}</span>
+            <span class="day-divider-line" aria-hidden="true"></span>
+            <span class="day-divider-count">${daySlots.length} session${daySlots.length === 1 ? "" : "s"}</span>
+          </div>
+          <div class="cards-grid">${daySlots.map(renderScheduleCard).join("")}</div>
+        </section>
+      `;
+    });
+
+    return `<div class="section-heading">Schedule (${slots.length})</div>${blocks.join("")}`;
   }
 
   function renderPersonCard(p) {
@@ -713,7 +755,7 @@
 
     let html = "";
     if (showSchedule) {
-      html += `<div class="section-heading">Schedule (${res.schedule.length})</div><div class="cards-grid">${res.schedule.map(renderScheduleCard).join("")}</div>`;
+      html += renderScheduleSection(res.schedule);
     }
     if (showPeople) {
       html += `<div class="section-heading">People (${res.people.length})</div><div class="cards-grid">${res.people.map(renderPersonCard).join("")}</div>`;

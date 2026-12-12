@@ -953,3 +953,104 @@ body.landing-mode .app-footer {
   font-size: 0.86rem;
   margin-top: 0;
 }
+
+/* Day-Grouped Schedule Dividers & Accents */
+.day-theme-day1 {
+  --day-accent: #0f2942;
+  --day-soft: #eef4fb;
+  --day-border: #bfdbfe;
+}
+
+.day-theme-day2 {
+  --day-accent: #0f766e;
+  --day-soft: #ecfdf5;
+  --day-border: #99f6e4;
+}
+
+.day-theme-day3 {
+  --day-accent: #b45309;
+  --day-soft: #fffbeb;
+  --day-border: #fde68a;
+}
+
+.day-theme-day4 {
+  --day-accent: #4338ca;
+  --day-soft: #eef2ff;
+  --day-border: #c7d2fe;
+}
+
+.day-group {
+  margin-top: 24px;
+}
+
+.day-group:first-child,
+.section-heading + .day-group {
+  margin-top: 8px;
+}
+
+.day-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--day-soft, #eef4fb);
+  border: 1px solid var(--day-border, #bfdbfe);
+}
+
+.day-divider-pill {
+  background: var(--day-accent, var(--navy));
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.day-divider-date {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--day-accent, var(--navy));
+  white-space: nowrap;
+}
+
+.day-divider-line {
+  flex: 1;
+  height: 2px;
+  min-width: 16px;
+  border-radius: 999px;
+  background: var(--day-accent, var(--navy));
+  opacity: 0.25;
+}
+
+.day-divider-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--day-accent, var(--navy));
+  white-space: nowrap;
+}
+
+.card.schedule-card {
+  border-left: 4px solid var(--day-accent, var(--navy));
+}
+
+.card.schedule-card .badge.cat-time {
+  background: var(--day-accent, var(--navy));
+}
+
+@media (max-width: 520px) {
+  .day-divider {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  .day-divider-line {
+    display: none;
+  }
+  .day-divider-count {
+    margin-left: auto;
+  }
+}
