@@ -16,7 +16,7 @@ import openpyxl
 from bs4 import BeautifulSoup
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,6 +24,7 @@ MASTER_DIR = ROOT / "master_sheet"
 DOCS_DIR = ROOT / "docs"
 DATA_DIR = DOCS_DIR / "data"
 ICONS_DIR = DOCS_DIR / "icons"
+AVATARS_DIR = DOCS_DIR / "avatars"
 
 VOLUNTEER_SHEET_ID = "1VFywA_8bWWhjopQOidiI3M7KxG96Ms_IigQet8K9I-M"
 VOLUNTEER_CSV_URL = (
@@ -185,6 +186,10 @@ class PeopleRegistry:
         public_notes: str = "",
         ops_notes: str = "",
         source: str = "",
+        raw_photo_url: str = "",
+        linkedin_url: str = "",
+        scholar_url: str = "",
+        paper_id: str = "",
     ) -> str:
         display_name = clean_space(name)
         if not display_name:
@@ -207,6 +212,11 @@ class PeopleRegistry:
                 "public_notes": [],
                 "ops_notes": [],
                 "sources": [],
+                "raw_photo_url": "",
+                "photo_url": "",
+                "linkedin_url": "",
+                "scholar_url": "",
+                "paper_id": "",
             }
             self.order.append(key)
 
@@ -243,6 +253,22 @@ class PeopleRegistry:
         if r_clean and not rec["roll_id"]:
             rec["roll_id"] = r_clean
 
+        photo_clean = clean_space(raw_photo_url)
+        if photo_clean:
+            existing_photo = rec["raw_photo_url"]
+            if not existing_photo:
+                rec["raw_photo_url"] = photo_clean
+            elif existing_photo.lower().endswith(".png") and photo_clean.lower().endswith((".jpg", ".jpeg")):
+                rec["raw_photo_url"] = photo_clean
+
+        for single_field, val in [
+            ("linkedin_url", clean_space(linkedin_url)),
+            ("scholar_url", clean_space(scholar_url)),
+            ("paper_id", clean_space(paper_id)),
+        ]:
+            if val and not rec[single_field]:
+                rec[single_field] = val
+
         return rec["person_id"]
 
     def export(self) -> list[dict[str, Any]]:
@@ -270,6 +296,11 @@ class PeopleRegistry:
                     "public_notes": "; ".join(rec["public_notes"]),
                     "ops_notes": "; ".join(rec["ops_notes"]),
                     "source": ", ".join(rec["sources"]),
+                    "raw_photo_url": rec["raw_photo_url"],
+                    "photo_url": rec["photo_url"],
+                    "linkedin_url": rec["linkedin_url"],
+                    "scholar_url": rec["scholar_url"],
+                    "paper_id": rec["paper_id"],
                 }
             )
         return out
@@ -281,6 +312,8 @@ def parse_speakers_and_committees(registry: PeopleRegistry) -> None:
     cg_box = soup_sp.select_one(".one-section .item")
     if cg_box:
         h5 = cg_box.find("h5")
+        cg_img = cg_box.find("img")
+        cg_photo = clean_space(cg_img.get("src", "")) if cg_img else ""
         cg_name = clean_space(h5.get_text(" ", strip=True)) if h5 else ""
         full_lines = [clean_space(x) for x in cg_box.get_text("\n", strip=True).splitlines() if clean_space(x)]
         affil = ", ".join([x for x in full_lines if x != cg_name])
@@ -290,12 +323,15 @@ def parse_speakers_and_committees(registry: PeopleRegistry) -> None:
             role="Chief Guest (Inaugural Ceremony)",
             department=affil,
             institute="Government of India",
+            raw_photo_url=cg_photo,
             source="mmmpm2026.in/page/speakers",
         )
 
     for card in soup_sp.select(".speaker-card"):
         h3 = card.find("h3")
         p = card.find("p")
+        img = card.find("img")
+        sp_photo = clean_space(img.get("src", "")) if img else ""
         sp_name = clean_space(h3.get_text(" ", strip=True)) if h3 else ""
         affil_raw = clean_space(p.get_text(" ", strip=True)) if p else ""
         affil_clean = affil_raw.replace("Univesrity", "University")
@@ -314,6 +350,7 @@ def parse_speakers_and_committees(registry: PeopleRegistry) -> None:
             role="Invited / Keynote Speaker",
             department=dept,
             institute=inst,
+            raw_photo_url=sp_photo,
             source="mmmpm2026.in/page/speakers",
         )
 
@@ -336,6 +373,8 @@ def parse_speakers_and_committees(registry: PeopleRegistry) -> None:
             h5 = item.find("h5")
             if not h5:
                 continue
+            img = item.find("img")
+            cm_photo = clean_space(img.get("src", "")) if img else ""
             cname = clean_space(h5.get_text(" ", strip=True))
             extra = [
                 clean_space(x)
@@ -349,6 +388,7 @@ def parse_speakers_and_committees(registry: PeopleRegistry) -> None:
                 role=role,
                 department=dept,
                 institute="IIT Kharagpur",
+                raw_photo_url=cm_photo,
                 source="mmmpm2026.in/page/committees",
             )
 
@@ -831,7 +871,8 @@ def write_master_workbook(
         [
             "person_id", "name", "primary_category", "all_categories", "roles", "groups",
             "department_or_affiliation", "institute", "phone", "whatsapp", "email",
-            "roll_id", "public_notes", "ops_notes", "source",
+            "roll_id", "photo_url", "linkedin_url", "scholar_url", "paper_id",
+            "public_notes", "ops_notes", "source",
         ],
         [
             [
@@ -839,11 +880,23 @@ def write_master_workbook(
                 " | ".join(p["all_categories"]), " | ".join(p["roles"]),
                 " | ".join(p["groups"]), p["department_or_affiliation"], p["institute"],
                 p["phone"], p["whatsapp"], p["email"], p["roll_id"],
+                p["photo_url"], p["linkedin_url"], p["scholar_url"], p["paper_id"],
                 p["public_notes"], p["ops_notes"], p["source"],
             ]
             for p in people
         ],
-        [10, 26, 20, 26, 36, 36, 32, 28, 14, 15, 30, 14, 24, 30, 24],
+        [10, 26, 20, 26, 36, 36, 32, 28, 14, 15, 30, 14, 24, 30, 30, 18, 24, 30, 24],
+    )
+
+    add_sheet(
+        "Participants",
+        [
+            "name", "paper_id", "paper_title", "presentation_type",
+            "department_or_affiliation", "institute", "phone", "email",
+            "linkedin_url", "scholar_url", "photo_url", "public_notes", "ops_notes",
+        ],
+        [],
+        [26, 18, 42, 20, 30, 28, 15, 28, 30, 30, 30, 28, 28],
     )
 
     add_sheet(
@@ -918,6 +971,50 @@ def write_master_workbook(
     return out_path
 
 
+def download_and_crop_avatars(people: list[dict[str, Any]]) -> int:
+    AVATARS_DIR.mkdir(parents=True, exist_ok=True)
+    saved = 0
+    for p in people:
+        raw_url = p.get("raw_photo_url", "")
+        if not raw_url:
+            continue
+        try:
+            resp = requests.get(raw_url, timeout=20)
+            resp.raise_for_status()
+            img = Image.open(io.BytesIO(resp.content))
+            img = ImageOps.exif_transpose(img)
+            if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+                rgba = img.convert("RGBA")
+                bg = Image.new("RGB", rgba.size, (248, 250, 252))
+                bg.paste(rgba, mask=rgba.split()[3])
+                img = bg
+            else:
+                img = img.convert("RGB")
+
+            w, h = img.size
+            side = min(w, h)
+            left = max(0, (w - side) // 2)
+            # Top-weighted vertical crop (~15% offset) keeps faces centered in portraits
+            top = max(0, min(h - side, int((h - side) * 0.15)))
+            cropped = img.crop((left, top, left + side, top + side))
+            resized = cropped.resize((160, 160), Image.Resampling.LANCZOS)
+            out_file = AVATARS_DIR / f"{p['person_id']}.jpg"
+            resized.save(out_file, format="JPEG", quality=84, optimize=True)
+            p["photo_url"] = f"./avatars/{p['person_id']}.jpg"
+            saved += 1
+        except Exception as exc:
+            print(f"Warning: could not fetch avatar for {p['name']} ({raw_url}): {exc}")
+    return saved
+
+
+def assert_no_privacy_leaks(serialized: str, filename: str, raw_phones: set[str], raw_emails: set[str]) -> None:
+    serialized_lower = serialized.lower()
+    for ph in raw_phones:
+        assert ph not in serialized, f"PRIVACY LEAK: phone {ph} found in {filename}"
+    for em in raw_emails:
+        assert em not in serialized_lower, f"PRIVACY LEAK: personal email {em} found in {filename}"
+
+
 def write_public_snapshot(
     people: list[dict[str, Any]],
     schedule: list[dict[str, Any]],
@@ -938,6 +1035,10 @@ def write_public_snapshot(
             "groups": p["groups"],
             "department_or_affiliation": p["department_or_affiliation"],
             "institute": p["institute"],
+            "photo_url": p["photo_url"],
+            "linkedin_url": p["linkedin_url"],
+            "scholar_url": p["scholar_url"],
+            "paper_id": p["paper_id"],
             "public_notes": p["public_notes"],
         }
         for p in people
@@ -969,13 +1070,35 @@ def write_public_snapshot(
     }
 
     serialized = json.dumps(payload, indent=2, ensure_ascii=False)
-    serialized_lower = serialized.lower()
-    for ph in raw_phones:
-        assert ph not in serialized, f"PRIVACY LEAK: phone {ph} found in public_snapshot.json"
-    for em in raw_emails:
-        assert em not in serialized_lower, f"PRIVACY LEAK: personal email {em} found in public_snapshot.json"
+    assert_no_privacy_leaks(serialized, "public_snapshot.json", raw_phones, raw_emails)
 
     out_path = DATA_DIR / "public_snapshot.json"
+    out_path.write_text(serialized, encoding="utf-8")
+    return out_path
+
+
+def write_profiles_enrichment(
+    people: list[dict[str, Any]],
+    raw_phones: set[str],
+    raw_emails: set[str],
+) -> Path:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    enrichment: dict[str, dict[str, str]] = {}
+    for p in people:
+        entry = {}
+        if p.get("photo_url"):
+            entry["photo_url"] = p["photo_url"]
+        if p.get("linkedin_url"):
+            entry["linkedin_url"] = p["linkedin_url"]
+        if p.get("scholar_url"):
+            entry["scholar_url"] = p["scholar_url"]
+        if entry:
+            enrichment[canonical_name_key(p["name"])] = entry
+
+    serialized = json.dumps(enrichment, indent=2, ensure_ascii=False)
+    assert_no_privacy_leaks(serialized, "profiles_enrichment.json", raw_phones, raw_emails)
+
+    out_path = DATA_DIR / "profiles_enrichment.json"
     out_path.write_text(serialized, encoding="utf-8")
     return out_path
 
@@ -1009,6 +1132,7 @@ def main() -> None:
     parse_speakers_and_committees(registry)
     groups, raw_phones, raw_emails = parse_volunteers(registry)
     people = registry.export()
+    avatars_count = download_and_crop_avatars(people)
     schedule = parse_schedule()
     venues = build_venues_info()
 
@@ -1027,6 +1151,7 @@ def main() -> None:
     json_path = write_public_snapshot(
         people, schedule, groups, venues, generated_at, raw_phones, raw_emails
     )
+    enrich_path = write_profiles_enrichment(people, raw_phones, raw_emails)
     generate_pwa_icons()
 
     cat_counts: dict[str, int] = defaultdict(int)
@@ -1039,6 +1164,8 @@ def main() -> None:
     print("Build completed successfully.")
     print(f"Master workbook: {xlsx_path}")
     print(f"Public snapshot: {json_path}")
+    print(f"Profiles enrichment: {enrich_path}")
+    print(f"Downloaded & cropped portraits: {avatars_count}")
     print(f"Total unique people: {len(people)}")
     print(f"Category appearances: {dict(sorted(cat_counts.items()))}")
     print(f"Total schedule slots: {len(schedule)}")

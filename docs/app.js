@@ -1,16 +1,27 @@
 (function () {
   "use strict";
 
-  const CACHE_PUBLIC_KEY = "m3pm_2026_public_cache_v1";
-  const CACHE_OPS_KEY = "m3pm_2026_ops_session_v1";
+  const CACHE_PUBLIC_KEY = "m3pm_2026_public_cache_v2";
+  const CACHE_OPS_KEY = "m3pm_2026_ops_session_v2";
   const CUSTOM_URL_KEY = "m3pm_2026_apps_url_override";
+  const ENRICHMENT_URL = "./data/profiles_enrichment.json";
+
+  const SVG = {
+    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="9" width="4" height="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    scholar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12v5c3 3 9 3 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
 
   const state = {
     data: null,
+    enrichment: {},
     mode: "public",
     query: "",
     activeTab: "all",
-    activeFilter: null, // { type: "day" | "category", value: string }
+    activeFilter: null,
     syncLabel: "Snapshot"
   };
 
@@ -18,6 +29,7 @@
     searchInput: document.getElementById("searchInput"),
     clearBtn: document.getElementById("clearBtn"),
     quickPills: document.getElementById("quickPills"),
+    participantsPill: document.getElementById("participantsPill"),
     filterBar: document.getElementById("filterBar"),
     filterTabs: document.getElementById("filterTabs"),
     resultMeta: document.getElementById("resultMeta"),
@@ -62,6 +74,137 @@
       .toLowerCase()
       .replace(/\s+/g, " ")
       .trim();
+  }
+
+  function canonicalNameKey(name) {
+    return norm(name)
+      .replace(/^(prof\.?|dr\.?|shri\.?|mr\.?|ms\.?|mrs\.?)\s+/, "")
+      .replace(/\./g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function normalizePhotoUrl(raw) {
+    const u = String(raw || "").trim();
+    if (!u) return "";
+    const fileMatch = u.match(/drive\.google\.com\/file\/d\/([^\/?#]+)/i);
+    if (fileMatch) return `https://drive.google.com/thumbnail?id=${fileMatch[1]}&sz=w240`;
+    const openMatch = u.match(/drive\.google\.com\/open\?id=([^&#]+)/i);
+    if (openMatch) return `https://drive.google.com/thumbnail?id=${openMatch[1]}&sz=w240`;
+    return u;
+  }
+
+  function applyEnrichment(dataset) {
+    if (!dataset || !Array.isArray(dataset.people)) return dataset;
+    const map = state.enrichment || {};
+    dataset.people = dataset.people.map((p) => {
+      const enr = map[canonicalNameKey(p.name)] || {};
+      return {
+        ...p,
+        photo_url: normalizePhotoUrl(p.photo_url || enr.photo_url || ""),
+        linkedin_url: String(p.linkedin_url || enr.linkedin_url || "").trim(),
+        scholar_url: String(p.scholar_url || enr.scholar_url || "").trim()
+      };
+    });
+    return dataset;
+  }
+
+  function getInitials(name) {
+    const cleaned = String(name || "")
+      .replace(/^(prof\.?|dr\.?|shri\.?|mr\.?|ms\.?|mrs\.?)\s+/i, "")
+      .trim();
+    const parts = cleaned.split(/\s+/).filter(Boolean);
+    if (!parts.length) return "?";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function avatarToneClass(cat) {
+    const c = (cat || "").toLowerCase();
+    if (c.includes("chief") || c.includes("convener") || c.includes("secretary") || c.includes("treasurer")) {
+      return "av-chief";
+    }
+    if (c.includes("speaker")) return "av-speaker";
+    if (c.includes("technical")) return "av-comm";
+    if (c.includes("volunteer")) return "av-vol";
+    return "av-part";
+  }
+
+  function renderAvatar(person, sizeClass) {
+    const initials = esc(getInitials(person.name));
+    const tone = avatarToneClass(person.primary_category);
+    const photo = normalizePhotoUrl(person.photo_url);
+    if (photo) {
+      return `
+        <span class="avatar ${sizeClass} ${tone}">
+          <img src="${esc(photo)}" alt="${esc(person.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <span class="avatar-fallback" style="display:none;">${initials}</span>
+        </span>
+      `;
+    }
+    return `
+      <span class="avatar ${sizeClass} ${tone}">
+        <span class="avatar-fallback">${initials}</span>
+      </span>
+    `;
+  }
+
+  function buildLinkedInLink(person) {
+    if (person.linkedin_url) return { url: person.linkedin_url, isDirect: true };
+    const q = [person.name, person.institute || person.department_or_affiliation].filter(Boolean).join(" ");
+    return {
+      url: `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(q)}`,
+      isDirect: false
+    };
+  }
+
+  function buildScholarLink(person) {
+    if (person.scholar_url) return { url: person.scholar_url, isDirect: true };
+    const cleanName = String(person.name || "").replace(/^(prof\.?|dr\.?|shri\.?)\s+/i, "").trim();
+    const inst = person.institute ? ` ${person.institute}` : "";
+    return {
+      url: `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${cleanName}"${inst}`)}`,
+      isDirect: false
+    };
+  }
+
+  function renderActionIcons(person, options = {}) {
+    const showCopy = Boolean(options.showCopy);
+    const showOps = state.mode === "ops";
+    const btns = [];
+
+    if (showOps && person.phone) {
+      btns.push(
+        `<a class="icon-action act-call" href="tel:+91${esc(person.phone)}" title="Call ${esc(person.phone)}" aria-label="Call ${esc(person.name)}">${SVG.phone}</a>`
+      );
+      if (showCopy) {
+        btns.push(
+          `<button type="button" class="icon-action act-copy" data-copy="${esc(person.phone)}" title="Copy ${esc(person.phone)}" aria-label="Copy phone number">${SVG.copy}</button>`
+        );
+      }
+      const wa = person.whatsapp || (person.phone.length === 10 ? "91" + person.phone : person.phone);
+      btns.push(
+        `<a class="icon-action act-wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener" title="WhatsApp ${esc(person.phone)}" aria-label="WhatsApp ${esc(person.name)}">${SVG.whatsapp}</a>`
+      );
+    }
+
+    if (showOps && person.email) {
+      btns.push(
+        `<a class="icon-action act-mail" href="mailto:${esc(person.email)}" title="Email ${esc(person.email)}" aria-label="Email ${esc(person.name)}">${SVG.mail}</a>`
+      );
+    }
+
+    const li = buildLinkedInLink(person);
+    btns.push(
+      `<a class="icon-action act-li${li.isDirect ? "" : " is-fallback"}" href="${esc(li.url)}" target="_blank" rel="noopener" title="${li.isDirect ? "LinkedIn profile" : "Search on LinkedIn"}" aria-label="${li.isDirect ? "LinkedIn profile" : "Search LinkedIn for " + esc(person.name)}">${SVG.linkedin}</a>`
+    );
+
+    const gs = buildScholarLink(person);
+    btns.push(
+      `<a class="icon-action act-gs${gs.isDirect ? "" : " is-fallback"}" href="${esc(gs.url)}" target="_blank" rel="noopener" title="${gs.isDirect ? "Google Scholar profile" : "Search on Google Scholar"}" aria-label="${gs.isDirect ? "Google Scholar profile" : "Search Google Scholar for " + esc(person.name)}">${SVG.scholar}</a>`
+    );
+
+    return `<div class="icon-actions" onclick="event.stopPropagation()">${btns.join("")}</div>`;
   }
 
   function levenshteinMax1(a, b) {
@@ -134,6 +277,7 @@
       ...(p.groups || []),
       p.department_or_affiliation,
       p.institute,
+      p.paper_id || "",
       p.public_notes,
       p.phone || "",
       p.email || "",
@@ -189,6 +333,7 @@
     }
     if (c.includes("speaker")) return "cat-speaker";
     if (c.includes("volunteer")) return "cat-vol";
+    if (c.includes("participant")) return "cat-part";
     return "";
   }
 
@@ -209,16 +354,35 @@
     const ts = state.data && state.data.generated_at ? state.data.generated_at.slice(0, 16).replace("T", " ") : "";
     const count = state.data ? `${state.data.people.length} people | ${state.data.schedule.length} sessions` : "";
     els.syncStatus.textContent = `${state.syncLabel} (${count})${ts ? " | " + ts : ""}`;
+
+    const hasParticipants = Boolean(
+      state.data &&
+      Array.isArray(state.data.people) &&
+      state.data.people.some((p) => (p.all_categories || []).includes("Participant"))
+    );
+    if (els.participantsPill) {
+      els.participantsPill.classList.toggle("hidden", !hasParticipants);
+    }
+  }
+
+  async function loadEnrichment() {
+    try {
+      const res = await fetch(ENRICHMENT_URL, { cache: "no-store" });
+      if (res.ok) {
+        state.enrichment = await res.json();
+      }
+    } catch (_) {}
   }
 
   async function loadInitialData() {
-    // Restore ops session if active in current browser tab session
+    await loadEnrichment();
+
     const opsSession = sessionStorage.getItem(CACHE_OPS_KEY);
     if (opsSession) {
       try {
         const parsed = JSON.parse(opsSession);
         if (parsed && parsed.mode === "ops" && Array.isArray(parsed.people)) {
-          state.data = parsed;
+          state.data = applyEnrichment(parsed);
           state.syncLabel = "Live Ops";
           setModeUI("ops");
           updateSyncStatus();
@@ -227,13 +391,12 @@
       } catch (_) {}
     }
 
-    // Load cached public data immediately for instant response
     const cachedPublic = localStorage.getItem(CACHE_PUBLIC_KEY);
     if (cachedPublic) {
       try {
         const parsed = JSON.parse(cachedPublic);
         if (parsed && Array.isArray(parsed.people)) {
-          state.data = parsed;
+          state.data = applyEnrichment(parsed);
           state.syncLabel = "Cached";
           setModeUI("public");
           updateSyncStatus();
@@ -253,17 +416,16 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       if (json && Array.isArray(json.people)) {
-        // Never overwrite active Ops mode during background public sync
         if (state.mode !== "ops") {
-          state.data = json;
+          state.data = applyEnrichment(json);
           state.syncLabel = appsUrl ? "Live Sheet" : "Snapshot";
-          localStorage.setItem(CACHE_PUBLIC_KEY, JSON.stringify(json));
+          localStorage.setItem(CACHE_PUBLIC_KEY, JSON.stringify(state.data));
           setModeUI("public");
           updateSyncStatus();
           render();
         }
       }
-    } catch (err) {
+    } catch (_) {
       if (!state.data) {
         els.syncStatus.textContent = "Offline (no cached snapshot)";
       } else {
@@ -284,7 +446,6 @@
     els.filterBar.classList.toggle("hidden", !active);
     els.clearBtn.classList.toggle("hidden", !state.query && !state.activeFilter && state.activeTab === "all");
 
-    // Highlight active quick pill
     els.quickPills.querySelectorAll(".pill").forEach((btn) => {
       const act = btn.dataset.action;
       const val = btn.dataset.value;
@@ -388,26 +549,25 @@
   }
 
   function renderPersonCard(p) {
-    const showContact = state.mode === "ops" && (p.phone || p.email);
     return `
       <article class="card" data-kind="person" data-id="${esc(p.person_id)}">
         <div class="card-top">
-          <div>
-            <h3 class="card-title">${esc(p.name)}</h3>
-            <p class="card-sub">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", "))}</p>
+          <div class="person-head">
+            ${renderAvatar(p, "avatar-md")}
+            <div class="person-head-text">
+              <h3 class="card-title">${esc(p.name)}</h3>
+              <p class="card-sub">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", "))}</p>
+            </div>
           </div>
           <span class="badge ${categoryBadgeClass(p.primary_category)}">${esc(p.primary_category)}</span>
         </div>
-        <div class="badge-row">
-          ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
-        </div>
-        ${showContact ? `
-          <div class="action-row" onclick="event.stopPropagation()">
-            ${p.phone ? `<a class="contact-btn primary" href="tel:+91${esc(p.phone)}">Call ${esc(p.phone)}</a>` : ""}
-            ${p.whatsapp ? `<a class="contact-btn whatsapp" href="https://wa.me/${esc(p.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
-            ${p.email ? `<a class="contact-btn" href="mailto:${esc(p.email)}">Email</a>` : ""}
+        <div class="card-footer-row">
+          <div class="badge-row" style="margin-top:0;">
+            ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
+            ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}
           </div>
-        ` : ""}
+          ${renderActionIcons(p)}
+        </div>
       </article>
     `;
   }
@@ -505,9 +665,9 @@
   }
 
   function findPersonByName(name) {
-    const target = norm(name).replace(/^(prof\.?|dr\.?|shri\.?)\s+/, "");
+    const target = canonicalNameKey(name);
     return (state.data.people || []).find((p) => {
-      const pn = norm(p.name).replace(/^(prof\.?|dr\.?|shri\.?)\s+/, "");
+      const pn = canonicalNameKey(p.name);
       return pn === target || pn.includes(target) || target.includes(pn);
     });
   }
@@ -516,10 +676,12 @@
     const p = (state.data.people || []).find((x) => x.person_id === personId);
     if (!p) return;
 
+    const pKey = canonicalNameKey(p.name);
     const linkedSlots = (state.data.schedule || []).filter((s) => {
-      const spMatch = (s.linked_speakers || []).some((sp) => norm(sp).includes(norm(p.name).replace(/^(prof\.?|dr\.?|shri\.?)\s+/, "")));
+      const spMatch = (s.linked_speakers || []).some((sp) => canonicalNameKey(sp) === pKey);
       const grpMatch = (s.linked_volunteer_groups || []).some((g) => (p.groups || []).includes(g));
-      return spMatch || grpMatch;
+      const paperMatch = Boolean(p.paper_id && (s.paper_ids || []).includes(p.paper_id));
+      return spMatch || grpMatch || paperMatch;
     });
 
     els.detailEyebrow.textContent = (p.all_categories || [p.primary_category]).join(" | ");
@@ -527,34 +689,38 @@
 
     const showOps = state.mode === "ops";
     els.detailBody.innerHTML = `
-      <div class="detail-block">
-        <h4>Affiliation & Roles</h4>
-        <p>${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", ") || "M3PM 2026 Team")}</p>
-        <div class="badge-row">
-          ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
+      <div class="modal-person-hero">
+        ${renderAvatar(p, "avatar-lg")}
+        <div>
+          <p style="margin:0 0 6px;">${esc([p.department_or_affiliation, p.institute].filter(Boolean).join(", ") || "M3PM 2026 Team")}</p>
+          <div class="badge-row" style="margin-top:0;">
+            ${(p.roles || []).map((r) => `<span class="badge">${esc(r)}</span>`).join("")}
+            ${p.paper_id ? `<span class="paper-chip">${esc(p.paper_id)}</span>` : ""}
+          </div>
         </div>
       </div>
 
-      ${showOps ? `
-        <div class="detail-block">
-          <h4>Volunteer Ops Contact Details</h4>
-          ${p.roll_id ? `<p><strong>ID / Roll No:</strong> ${esc(p.roll_id)}</p>` : ""}
-          ${p.phone ? `<p><strong>Phone:</strong> ${esc(p.phone)}</p>` : `<p class="muted-text">Phone number not filled in sheet yet.</p>`}
-          ${p.email ? `<p><strong>Email:</strong> ${esc(p.email)}</p>` : ""}
-          ${p.ops_notes ? `<p class="muted-text"><strong>Ops Note:</strong> ${esc(p.ops_notes)}</p>` : ""}
-          <div class="action-row">
-            ${p.phone ? `<a class="contact-btn primary" href="tel:+91${esc(p.phone)}">Call Now</a>` : ""}
-            ${p.whatsapp ? `<a class="contact-btn whatsapp" href="https://wa.me/${esc(p.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
-            ${p.email ? `<a class="contact-btn" href="mailto:${esc(p.email)}">Send Email</a>` : ""}
-            ${p.phone ? `<button type="button" class="contact-btn" data-copy="${esc(p.phone)}">Copy Number</button>` : ""}
+      <div class="detail-block">
+        <h4>Quick Actions & Academic Profiles</h4>
+        ${renderActionIcons(p, { showCopy: true })}
+        ${showOps ? `
+          <div class="ops-meta-strip">
+            ${p.roll_id ? `<span><strong>ID:</strong> ${esc(p.roll_id)}</span>` : ""}
+            ${p.phone ? `<span><strong>Phone:</strong> ${esc(p.phone)}</span>` : `<span>Phone not listed yet</span>`}
+            ${p.email ? `<span><strong>Email:</strong> ${esc(p.email)}</span>` : ""}
           </div>
-        </div>
-      ` : `
+          ${p.ops_notes ? `<p class="muted-text" style="margin-top:6px;"><strong>Ops Note:</strong> ${esc(p.ops_notes)}</p>` : ""}
+        ` : `
+          <p class="muted-text" style="margin-top:8px;">Personal phone numbers and emails are hidden in Public Mode. For general inquiries contact the official helpline (<a href="tel:03222282918">03222-282918</a>), or unlock <strong>Ops PIN</strong> for volunteer coordination.</p>
+        `}
+      </div>
+
+      ${p.public_notes ? `
         <div class="detail-block">
-          <h4>Contact Policy</h4>
-          <p class="muted-text">Personal phone numbers and emails are hidden in Public Mode. For general inquiries contact the official helpline (<a href="tel:03222282918">03222-282918</a>), or unlock <strong>Ops PIN</strong> for volunteer coordination.</p>
+          <h4>Notes</h4>
+          <p class="muted-text" style="margin:0;">${esc(p.public_notes)}</p>
         </div>
-      `}
+      ` : ""}
 
       ${linkedSlots.length ? `
         <div class="detail-block">
@@ -570,6 +736,23 @@
       ` : ""}
     `;
     els.detailModal.classList.remove("hidden");
+  }
+
+  function renderMiniPersonCard(person) {
+    return `
+      <div class="mini-link-card" data-open-kind="person" data-open-id="${esc(person.person_id)}">
+        <div class="mini-person-row">
+          <div class="person-head">
+            ${renderAvatar(person, "avatar-sm")}
+            <div class="person-head-text">
+              <strong>${esc(person.name)}</strong>
+              <div class="muted-text" style="margin:0;">${esc((person.roles || []).join(" | "))}${person.department_or_affiliation ? " | " + esc(person.department_or_affiliation) : ""}</div>
+            </div>
+          </div>
+          ${renderActionIcons(person)}
+        </div>
+      </div>
+    `;
   }
 
   function openScheduleDetail(slotId) {
@@ -593,12 +776,12 @@
     els.detailBody.innerHTML = `
       <div class="detail-block">
         <h4>Venue & Format</h4>
-        <p><strong>${esc(s.venue_full)}</strong> | Format: ${esc(s.format)}</p>
+        <p style="margin:0;"><strong>${esc(s.venue_full)}</strong> | Format: ${esc(s.format)}</p>
       </div>
 
       <div class="detail-block">
         <h4>Tracks & Schedule Details</h4>
-        <p style="white-space: pre-line;">${esc(s.tracks_summary)}</p>
+        <p style="white-space: pre-line; margin:0;">${esc(s.tracks_summary)}</p>
       </div>
 
       ${(s.paper_ids || []).length ? `
@@ -615,27 +798,14 @@
           <h4>Linked Speakers / Dignitaries</h4>
           ${s.linked_speakers.map((spName) => {
             const sp = findPersonByName(spName);
-            return sp
-              ? `<div class="mini-link-card" data-open-kind="person" data-open-id="${esc(sp.person_id)}"><strong>${esc(sp.name)}</strong><div class="muted-text">${esc(sp.department_or_affiliation)}</div></div>`
-              : `<div class="mini-link-card"><strong>${esc(spName)}</strong></div>`;
+            return sp ? renderMiniPersonCard(sp) : `<div class="mini-link-card"><strong>${esc(spName)}</strong></div>`;
           }).join("")}
         </div>
       ` : ""}
 
       <div class="detail-block">
         <h4>Assigned Volunteers & Leads (${assignedVolunteers.length})</h4>
-        ${assignedVolunteers.length ? assignedVolunteers.map((v) => `
-          <div class="mini-link-card" data-open-kind="person" data-open-id="${esc(v.person_id)}">
-            <strong>${esc(v.name)}</strong> <span class="badge cat-vol">${esc(v.primary_category)}</span>
-            <div class="muted-text">${esc((v.roles || []).join(" | "))}</div>
-            ${state.mode === "ops" && v.phone ? `
-              <div class="action-row" onclick="event.stopPropagation()">
-                <a class="contact-btn primary" href="tel:+91${esc(v.phone)}">Call ${esc(v.phone)}</a>
-                <a class="contact-btn whatsapp" href="https://wa.me/${esc(v.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
-            ` : ""}
-          </div>
-        `).join("") : `<p class="muted-text">No volunteer group mapped yet.</p>`}
+        ${assignedVolunteers.length ? assignedVolunteers.map(renderMiniPersonCard).join("") : `<p class="muted-text">No volunteer group mapped yet.</p>`}
       </div>
 
       ${state.mode === "ops" && s.ops_notes ? `
@@ -659,23 +829,12 @@
     els.detailBody.innerHTML = `
       <div class="detail-block">
         <h4>Responsibilities</h4>
-        <p>${esc(g.responsibilities)}</p>
+        <p style="margin:0 0 8px;">${esc(g.responsibilities)}</p>
         ${state.mode === "ops" && g.open_slots > 0 ? `<span class="badge cat-open">${g.open_slots} Open Slot(s) Pending Assignment</span>` : ""}
       </div>
       <div class="detail-block">
         <h4>Team Members (${members.length})</h4>
-        ${members.map((m) => `
-          <div class="mini-link-card" data-open-kind="person" data-open-id="${esc(m.person_id)}">
-            <strong>${esc(m.name)}</strong>
-            <div class="muted-text">${esc((m.roles || []).join(" | "))} | ${esc(m.department_or_affiliation)}</div>
-            ${state.mode === "ops" && m.phone ? `
-              <div class="action-row" onclick="event.stopPropagation()">
-                <a class="contact-btn primary" href="tel:+91${esc(m.phone)}">Call ${esc(m.phone)}</a>
-                <a class="contact-btn whatsapp" href="https://wa.me/${esc(m.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>
-              </div>
-            ` : ""}
-          </div>
-        `).join("")}
+        ${members.map(renderMiniPersonCard).join("")}
       </div>
     `;
     els.detailModal.classList.remove("hidden");
@@ -689,15 +848,15 @@
     els.detailBody.innerHTML = `
       <div class="detail-block">
         <h4>Location / Code</h4>
-        <p>${esc(v.location_or_code)}</p>
+        <p style="margin:0;">${esc(v.location_or_code)}</p>
       </div>
       <div class="detail-block">
         <h4>Details</h4>
-        <p>${esc(v.details)}</p>
+        <p style="margin:0;">${esc(v.details)}</p>
       </div>
       <div class="detail-block">
         <h4>Official Contact</h4>
-        <p>${esc(v.official_contact)}</p>
+        <p style="margin:0;">${esc(v.official_contact)}</p>
       </div>
       ${(v.linked_volunteer_groups || []).length ? `
         <div class="detail-block">
@@ -771,8 +930,15 @@
       if (copyBtn) {
         const val = copyBtn.dataset.copy;
         navigator.clipboard && navigator.clipboard.writeText(val);
-        copyBtn.textContent = "Copied";
-        setTimeout(() => { copyBtn.textContent = "Copy Number"; }, 1400);
+        const oldTitle = copyBtn.getAttribute("title");
+        copyBtn.setAttribute("title", "Copied!");
+        copyBtn.style.background = "#065f46";
+        copyBtn.style.color = "#ffffff";
+        setTimeout(() => {
+          copyBtn.setAttribute("title", oldTitle || "Copy phone number");
+          copyBtn.style.background = "";
+          copyBtn.style.color = "";
+        }, 1200);
         return;
       }
       const linkCard = e.target.closest("[data-open-kind]");
@@ -841,9 +1007,9 @@
         if (!json.ok || json.mode !== "ops") {
           throw new Error(json.message || json.error || "Invalid PIN");
         }
-        state.data = json;
+        state.data = applyEnrichment(json);
         state.syncLabel = "Live Ops";
-        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(json));
+        sessionStorage.setItem(CACHE_OPS_KEY, JSON.stringify(state.data));
         setModeUI("ops");
         updateSyncStatus();
         els.opsModal.classList.add("hidden");

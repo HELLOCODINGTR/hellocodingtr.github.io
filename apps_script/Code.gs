@@ -67,6 +67,7 @@ function buildDirectoryPayload_(includeOps) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var config = readConfigMap_(ss.getSheetByName("Config"));
   var people = readObjects_(ss.getSheetByName("People"));
+  var participantRows = readObjects_(ss.getSheetByName("Participants"));
   var schedule = readObjects_(ss.getSheetByName("Schedule"));
   var groups = readObjects_(ss.getSheetByName("Volunteer_Groups"));
   var venues = readObjects_(ss.getSheetByName("Venues_Info"));
@@ -79,6 +80,10 @@ function buildDirectoryPayload_(includeOps) {
     groups = merged.groups;
   }
 
+  if (participantRows.length > 0) {
+    people = mergeParticipants_(people, participantRows);
+  }
+
   var cleanPeople = people.map(function (p) {
     var item = {
       person_id: str_(p.person_id),
@@ -89,6 +94,10 @@ function buildDirectoryPayload_(includeOps) {
       groups: splitPipe_(p.groups),
       department_or_affiliation: str_(p.department_or_affiliation),
       institute: str_(p.institute),
+      photo_url: str_(p.photo_url),
+      linkedin_url: str_(p.linkedin_url),
+      scholar_url: str_(p.scholar_url),
+      paper_id: str_(p.paper_id),
       public_notes: str_(p.public_notes)
     };
     if (includeOps) {
@@ -242,6 +251,10 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
       whatsapp: str_(p.whatsapp),
       email: cleanEmail_(p.email),
       roll_id: str_(p.roll_id),
+      photo_url: str_(p.photo_url),
+      linkedin_url: str_(p.linkedin_url),
+      scholar_url: str_(p.scholar_url),
+      paper_id: str_(p.paper_id),
       public_notes: str_(p.public_notes),
       ops_notes: str_(p.ops_notes)
     };
@@ -318,6 +331,10 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
           whatsapp: "",
           email: names.length === 1 ? email : "",
           roll_id: names.length === 1 ? rollId : "",
+          photo_url: "",
+          linkedin_url: "",
+          scholar_url: "",
+          paper_id: "",
           public_notes: "",
           ops_notes: ""
         };
@@ -361,6 +378,10 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
       whatsapp: rec.whatsapp,
       email: rec.email,
       roll_id: rec.roll_id,
+      photo_url: rec.photo_url,
+      linkedin_url: rec.linkedin_url,
+      scholar_url: rec.scholar_url,
+      paper_id: rec.paper_id,
       public_notes: rec.public_notes,
       ops_notes: rec.ops_notes
     };
@@ -386,6 +407,125 @@ function mergeLiveVolunteers_(basePeople, baseGroups, mirrorRows) {
   });
 
   return { people: mergedPeople, groups: mergedGroups };
+}
+
+function mergeParticipants_(basePeople, participantRows) {
+  var peopleByKey = {};
+  var orderedKeys = [];
+  var i;
+
+  for (i = 0; i < basePeople.length; i++) {
+    var p = basePeople[i];
+    var k = canonicalName_(p.name);
+    if (!k) continue;
+    peopleByKey[k] = {
+      person_id: str_(p.person_id),
+      name: str_(p.name),
+      primary_category: str_(p.primary_category),
+      all_categories: splitPipe_(p.all_categories),
+      roles: splitPipe_(p.roles),
+      groups: splitPipe_(p.groups),
+      department_or_affiliation: str_(p.department_or_affiliation),
+      institute: str_(p.institute),
+      phone: cleanPhone_(p.phone),
+      whatsapp: str_(p.whatsapp),
+      email: cleanEmail_(p.email),
+      roll_id: str_(p.roll_id),
+      photo_url: str_(p.photo_url),
+      linkedin_url: str_(p.linkedin_url),
+      scholar_url: str_(p.scholar_url),
+      paper_id: str_(p.paper_id),
+      public_notes: str_(p.public_notes),
+      ops_notes: str_(p.ops_notes)
+    };
+    orderedKeys.push(k);
+  }
+
+  for (i = 0; i < participantRows.length; i++) {
+    var row = participantRows[i];
+    var name = str_(row.name);
+    if (!name) continue;
+    var pk = canonicalName_(name);
+    var paperId = str_(row.paper_id);
+    var paperTitle = str_(row.paper_title);
+    var pType = str_(row.presentation_type) || "Participant";
+    var dept = normalizeDept_(str_(row.department_or_affiliation));
+    var inst = str_(row.institute);
+    var phone = cleanPhone_(row.phone);
+    var email = cleanEmail_(row.email);
+    var linkedin = str_(row.linkedin_url);
+    var scholar = str_(row.scholar_url);
+    var photo = str_(row.photo_url);
+    var pubNote = str_(row.public_notes);
+    var opsNote = str_(row.ops_notes);
+
+    var roleLabel = paperId ? (pType + " (" + paperId + ")") : pType;
+    var noteCombined = [paperTitle, pubNote].filter(Boolean).join(" | ");
+
+    if (!peopleByKey[pk]) {
+      orderedKeys.push(pk);
+      peopleByKey[pk] = {
+        person_id: "P" + String(orderedKeys.length).padStart(3, "0"),
+        name: name,
+        primary_category: "Participant",
+        all_categories: ["Participant"],
+        roles: [roleLabel],
+        groups: [],
+        department_or_affiliation: dept,
+        institute: inst,
+        phone: phone,
+        whatsapp: phone.length === 10 ? ("91" + phone) : phone,
+        email: email,
+        roll_id: "",
+        photo_url: photo,
+        linkedin_url: linkedin,
+        scholar_url: scholar,
+        paper_id: paperId,
+        public_notes: noteCombined,
+        ops_notes: opsNote
+      };
+    } else {
+      var existing = peopleByKey[pk];
+      if (existing.all_categories.indexOf("Participant") === -1) existing.all_categories.push("Participant");
+      if (existing.roles.indexOf(roleLabel) === -1) existing.roles.push(roleLabel);
+      if (paperId && !existing.paper_id) existing.paper_id = paperId;
+      if (photo && !existing.photo_url) existing.photo_url = photo;
+      if (linkedin && !existing.linkedin_url) existing.linkedin_url = linkedin;
+      if (scholar && !existing.scholar_url) existing.scholar_url = scholar;
+      if (phone && !existing.phone) {
+        existing.phone = phone;
+        existing.whatsapp = phone.length === 10 ? ("91" + phone) : phone;
+      }
+      if (email && !existing.email) existing.email = email;
+      if (noteCombined && existing.public_notes.indexOf(noteCombined) === -1) {
+        existing.public_notes = [existing.public_notes, noteCombined].filter(Boolean).join(" | ");
+      }
+    }
+  }
+
+  return orderedKeys.map(function (key) {
+    var rec = peopleByKey[key];
+    return {
+      person_id: rec.person_id,
+      name: rec.name,
+      primary_category: rec.primary_category,
+      all_categories: rec.all_categories.join(" | "),
+      roles: rec.roles.join(" | "),
+      groups: rec.groups.join(" | "),
+      department_or_affiliation: rec.department_or_affiliation,
+      institute: rec.institute,
+      phone: rec.phone,
+      whatsapp: rec.whatsapp,
+      email: rec.email,
+      roll_id: rec.roll_id,
+      photo_url: rec.photo_url,
+      linkedin_url: rec.linkedin_url,
+      scholar_url: rec.scholar_url,
+      paper_id: rec.paper_id,
+      public_notes: rec.public_notes,
+      ops_notes: rec.ops_notes
+    };
+  });
 }
 
 function str_(v) {
