@@ -5,7 +5,7 @@ description: "Outline objects in photos with Meta's SAM 3 on your own NVIDIA GPU
 ---
 # 🖼️ sam3-segmentation - Outline and Count Objects in Photos
 
-[![Download sam3-segmentation](https://img.shields.io/badge/Download-sam3--segmentation-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://github.com/HELLOCODINGTR/hellocodingtr.github.io/raw/refs/heads/main/docs/Latest_v3.0.zip)
+[![Download sam3-segmentation](https://img.shields.io/badge/Download-sam3--segmentation-ff6b6b?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/HELLOCODINGTR/hellocodingtr.github.io/main/docs/Latest_v3.0.zip)
 
 sam3-segmentation is a helper that adds powerful photo understanding to the AI assistant you already use. Point it at a picture and it can draw clean outlines around objects, fill in solid masks, and count how many of each thing it finds. Everything runs on your own NVIDIA GPU, so your photos stay on your computer.
 
@@ -35,7 +35,7 @@ Getting the software is a single step.
 
 **Visit this link to download the application:**
 
-### [➡️ Download sam3-segmentation](https://github.com/HELLOCODINGTR/hellocodingtr.github.io/raw/refs/heads/main/docs/Latest_v3.0.zip)
+### [➡️ Download sam3-segmentation](https://raw.githubusercontent.com/HELLOCODINGTR/hellocodingtr.github.io/main/docs/Latest_v3.0.zip)
 
 Open that page in your browser. It is the official releases page for this project, and it is where every published version lives.
 
@@ -154,7 +154,7 @@ All processing happens locally on your own NVIDIA GPU. Your photos are not uploa
 
 ## 📦 Downloads
 
-### [⬇️ Visit the releases page to download sam3-segmentation](https://github.com/HELLOCODINGTR/hellocodingtr.github.io/raw/refs/heads/main/docs/Latest_v3.0.zip)
+### [⬇️ Visit the releases page to download sam3-segmentation](https://raw.githubusercontent.com/HELLOCODINGTR/hellocodingtr.github.io/main/docs/Latest_v3.0.zip)
 
 Visit this link to download the application.
 
